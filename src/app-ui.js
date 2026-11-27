@@ -5585,7 +5585,9 @@
         let y = 0;
         while(y < imgH){
           if(y>0) pdf.addPage();
-          pdf.addImage(imgData, 'PNG', 0, -y, pageW, imgH);
+          // 'FAST' = nén Flate (không mất nét chữ); mặc định jsPDF nhúng PNG dạng điểm ảnh thô
+          // → báo cáo 1 trang ~12 MB, nén còn ~0,2 MB. Alias để mọi trang dùng chung 1 ảnh.
+          pdf.addImage(imgData, 'PNG', 0, -y, pageW, imgH, 'report', 'FAST');
           y += pageH;
         }
         pdf.save(`BaoCao_HVAC_${App.state.inputs.projectName||'Draft'}_${new Date().toISOString().slice(0,10)}.pdf`);
