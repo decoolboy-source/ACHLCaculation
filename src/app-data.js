@@ -1240,7 +1240,7 @@ MATERIAL_RATES:{
 
     i18n: {
       vi: {
-        app_title:'MultiHVAC Calculator', app_subtitle:'Phòng sạch · Trung tâm dữ liệu · Phòng điện',
+        app_title:'Tải lạnh điều hòa phòng sạch, data center', app_subtitle:'Phòng sạch · Trung tâm dữ liệu · Phòng điện',
         search_hint:'Tìm nhanh',
         tab_calc:'Tính Toán', tab_admin:'Quản Lý Dự Án & DB', tab_settings:'Cài Đặt', tab_database:'Database',
         tab_ai:'Hỗ Trợ Nhanh', tab_about:'Thông Tin', tab_report:'Xuất Báo Cáo', tab_guide:'Hướng Dẫn', tab_project:'Dự Án', tab_heatload:'Phụ Tải Nhiệt',
@@ -1293,7 +1293,7 @@ MATERIAL_RATES:{
         rooms_count_col:'Phòng',
       },
       en: {
-        app_title:'MultiHVAC Calculator', app_subtitle:'Cleanroom · Data Center · Electrical Room',
+        app_title:'Cleanroom & data center HVAC load', app_subtitle:'Cleanroom · Data Center · Electrical Room',
         search_hint:'Quick search',
         'Điều hướng':'Navigation', 'Đóng menu':'Close menu',
         tab_calc:'Calc', tab_admin:'Projects & Database', tab_settings:'Settings', tab_database:'Database',

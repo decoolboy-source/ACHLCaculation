@@ -1,6 +1,6 @@
 {
-  "name": "MultiHVAC Calculator",
-  "short_name": "MultiHVAC",
+  "name": "Tải lạnh điều hòa phòng sạch, data center",
+  "short_name": "Tải lạnh ĐHKK",
   "description": "Tính toán phụ tải nhiệt, lưu lượng gió và ống gió cho Phòng sạch, Data Center, Phòng điện — chạy offline, không cần mạng.",
   "id": "./index.html",
   "start_url": "./",
