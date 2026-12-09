@@ -1,0 +1,173 @@
+/* achl-theme.css — đưa MultiHVAC (ACHLCaculation) về chuẩn giao diện chung nasa-ui v2.
+   Nạp SAU cùng trong <head>. Biến màu khai báo trong khối design-system của index.html (light-dark()).
+   File này: font BVP, cỡ chữ tối thiểu 13px, và quy đổi các lớp màu Tailwind (đã biên dịch sẵn với
+   màu tối cố định) sang biến sáng/tối. Sinh bằng script khi chuyển đổi; thêm lớp màu mới thì thêm dòng tương ứng. */
+html:root body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html:root input,html:root select,html:root textarea,html:root button{font-family:inherit}
+html:root body *{text-transform:none !important}
+html:root .text-xs,html:root .text-\[9px\],html:root .text-\[10px\],html:root .text-\[11px\],html:root .text-\[12px\]{font-size:13px !important;line-height:1.35 !important}
+html:root label{font-size:13px !important;letter-spacing:0 !important}
+html:root ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+html:root select option{background:var(--bg-surface);color:var(--text-hi)}
+html:root ::-webkit-scrollbar-thumb{background:var(--border-def)}
+/* Báo cáo xem trước / in: giấy trắng */
+#report-preview{color-scheme:light}
+@media print{html:root{color-scheme:light !important}}
+
+/* Menu ⋯ (popover) — cùng kiểu .ui-menu của nasa-ui.css */
+.ui-icon{width:18px;height:18px;flex:none}
+.ui-menu{position:fixed;inset:auto;top:calc(env(safe-area-inset-top) + 56px);right:12px;margin:0;padding:6px;min-width:250px;max-width:calc(100vw - 24px);background:var(--bg-surface);color:var(--text-hi);border:1px solid var(--border-dim);border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.ui-menu-label{padding:8px 10px 4px;font-size:13px;font-weight:600;color:var(--text-mid)}
+.ui-menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--text-hi);font:inherit;font-size:14px;text-align:left;text-decoration:none}
+.ui-menu-item:hover{background:var(--bg-raised)}
+.ui-menu-item>.ui-icon:first-child{color:var(--text-mid)}
+.ui-menu-item .ui-menu-check{margin-left:auto;color:var(--accent);visibility:hidden}
+.ui-menu-item[aria-checked="true"]{font-weight:600}
+.ui-menu-item[aria-checked="true"] .ui-menu-check{visibility:visible}
+.ui-menu-sep{height:1px;margin:6px 4px;background:var(--border-dim)}
+.ui-menu-item[hidden]{display:none}
+
+/* Ô icon app: màu nhóm "Tính toán" */
+.achl-app-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#4f46e5;color:#fff;flex:none}
+.achl-app-icon svg{width:20px;height:20px}
+#btn-ui-menu{min-width:40px;min-height:40px;justify-content:center}
+
+/* ---- Lớp màu Tailwind -> biến ---- */
+html:root .bg-amber-600{background-color:light-dark(#b45309,#b7791f) !important}
+html:root .bg-amber-700{background-color:light-dark(#b45309,#b7791f) !important}
+html:root .bg-amber-950{background-color:color-mix(in srgb,var(--c-warn) 10%,transparent) !important}
+html:root .bg-amber-950\/10{background-color:color-mix(in srgb,var(--c-warn) 5%,transparent) !important}
+html:root .bg-amber-950\/20{background-color:color-mix(in srgb,var(--c-warn) 6%,transparent) !important}
+html:root .bg-amber-950\/30{background-color:color-mix(in srgb,var(--c-warn) 9%,transparent) !important}
+html:root .bg-base-800{background-color:var(--bg-surface) !important}
+html:root .bg-base-800\/40{background-color:color-mix(in srgb,var(--bg-surface) 40%,transparent) !important}
+html:root .bg-base-800\/90{background-color:color-mix(in srgb,var(--bg-surface) 90%,transparent) !important}
+html:root .bg-base-900{background-color:var(--bg-app) !important}
+html:root .bg-base-900\/40{background-color:color-mix(in srgb,var(--bg-app) 40%,transparent) !important}
+html:root .bg-base-900\/50{background-color:color-mix(in srgb,var(--bg-app) 50%,transparent) !important}
+html:root .bg-base-900\/60{background-color:color-mix(in srgb,var(--bg-app) 60%,transparent) !important}
+html:root .bg-black{background-color:#000000 !important}
+html:root .bg-black\/60{background-color:color-mix(in srgb,#000000 60%,transparent) !important}
+html:root .bg-cyan-600{background-color:light-dark(#0e7490,#1590a8) !important}
+html:root .bg-cyan-950{background-color:color-mix(in srgb,var(--c-info) 10%,transparent) !important}
+html:root .bg-cyan-950\/30{background-color:color-mix(in srgb,var(--c-info) 9%,transparent) !important}
+html:root .bg-emerald-500{background-color:var(--accent-bg-h) !important}
+html:root .bg-emerald-600{background-color:var(--accent-bg) !important}
+html:root .bg-emerald-700{background-color:var(--accent-bg) !important}
+html:root .bg-emerald-900{background-color:color-mix(in srgb,var(--c-ok) 10%,transparent) !important}
+html:root .bg-emerald-950{background-color:color-mix(in srgb,var(--c-ok) 10%,transparent) !important}
+html:root .bg-emerald-950\/20{background-color:color-mix(in srgb,var(--c-ok) 6%,transparent) !important}
+html:root .bg-emerald-950\/30{background-color:color-mix(in srgb,var(--c-ok) 9%,transparent) !important}
+html:root .bg-orange-950{background-color:color-mix(in srgb,var(--c-orange) 10%,transparent) !important}
+html:root .bg-orange-950\/20{background-color:color-mix(in srgb,var(--c-orange) 6%,transparent) !important}
+html:root .bg-orange-950\/30{background-color:color-mix(in srgb,var(--c-orange) 9%,transparent) !important}
+html:root .bg-panel-800{background-color:var(--bg-surface) !important}
+html:root .bg-panel-800\/40{background-color:color-mix(in srgb,var(--bg-surface) 40%,transparent) !important}
+html:root .bg-panel-800\/60{background-color:color-mix(in srgb,var(--bg-surface) 60%,transparent) !important}
+html:root .bg-red-600{background-color:var(--c-bad-bg) !important}
+html:root .bg-red-700{background-color:var(--c-bad-bg) !important}
+html:root .bg-red-950{background-color:color-mix(in srgb,var(--c-bad) 10%,transparent) !important}
+html:root .bg-red-950\/20{background-color:color-mix(in srgb,var(--c-bad) 6%,transparent) !important}
+html:root .bg-red-950\/30{background-color:color-mix(in srgb,var(--c-bad) 9%,transparent) !important}
+html:root .bg-sky-950{background-color:color-mix(in srgb,var(--c-info) 10%,transparent) !important}
+html:root .bg-sky-950\/20{background-color:color-mix(in srgb,var(--c-info) 6%,transparent) !important}
+html:root .bg-slate-700{background-color:var(--border-dim) !important}
+html:root .bg-slate-800{background-color:var(--bg-raised) !important}
+html:root .bg-slate-900{background-color:var(--bg-input) !important}
+html:root .bg-slate-900\/60{background-color:color-mix(in srgb,var(--bg-input) 60%,transparent) !important}
+html:root .bg-slate-900\/80{background-color:color-mix(in srgb,var(--bg-input) 80%,transparent) !important}
+html:root .bg-slate-950{background-color:var(--bg-app) !important}
+html:root .bg-slate-950\/50{background-color:color-mix(in srgb,var(--bg-app) 50%,transparent) !important}
+html:root .bg-slate-950\/60{background-color:color-mix(in srgb,var(--bg-app) 60%,transparent) !important}
+html:root .bg-violet-600{background-color:light-dark(#6d3fc0,#7c55d0) !important}
+html:root .bg-violet-950{background-color:color-mix(in srgb,var(--c-violet) 10%,transparent) !important}
+html:root .bg-violet-950\/10{background-color:color-mix(in srgb,var(--c-violet) 5%,transparent) !important}
+html:root .bg-violet-950\/30{background-color:color-mix(in srgb,var(--c-violet) 9%,transparent) !important}
+html:root .bg-white{background-color:var(--bg-surface) !important}
+html:root .border-amber-500{border-color:color-mix(in srgb,var(--c-warn) 55%,transparent) !important}
+html:root .border-amber-600{border-color:color-mix(in srgb,var(--c-warn) 55%,transparent) !important}
+html:root .border-amber-700{border-color:color-mix(in srgb,var(--c-warn) 35%,transparent) !important}
+html:root .border-amber-700\/40{border-color:color-mix(in srgb,var(--c-warn) 18%,transparent) !important}
+html:root .border-amber-800{border-color:color-mix(in srgb,var(--c-warn) 35%,transparent) !important}
+html:root .border-amber-800\/30{border-color:color-mix(in srgb,var(--c-warn) 18%,transparent) !important}
+html:root .border-amber-800\/40{border-color:color-mix(in srgb,var(--c-warn) 18%,transparent) !important}
+html:root .border-amber-800\/50{border-color:color-mix(in srgb,var(--c-warn) 18%,transparent) !important}
+html:root .border-amber-900{border-color:color-mix(in srgb,var(--c-warn) 35%,transparent) !important}
+html:root .border-amber-900\/20{border-color:color-mix(in srgb,var(--c-warn) 18%,transparent) !important}
+html:root .border-cyan-600{border-color:color-mix(in srgb,var(--c-info) 55%,transparent) !important}
+html:root .border-cyan-700{border-color:color-mix(in srgb,var(--c-info) 35%,transparent) !important}
+html:root .border-cyan-800{border-color:color-mix(in srgb,var(--c-info) 35%,transparent) !important}
+html:root .border-cyan-800\/40{border-color:color-mix(in srgb,var(--c-info) 18%,transparent) !important}
+html:root .border-emerald-500{border-color:color-mix(in srgb,var(--c-ok) 55%,transparent) !important}
+html:root .border-emerald-600{border-color:color-mix(in srgb,var(--c-ok) 55%,transparent) !important}
+html:root .border-emerald-700{border-color:color-mix(in srgb,var(--c-ok) 35%,transparent) !important}
+html:root .border-emerald-700\/60{border-color:color-mix(in srgb,var(--c-ok) 21%,transparent) !important}
+html:root .border-emerald-800{border-color:color-mix(in srgb,var(--c-ok) 35%,transparent) !important}
+html:root .border-emerald-800\/40{border-color:color-mix(in srgb,var(--c-ok) 18%,transparent) !important}
+html:root .border-emerald-800\/50{border-color:color-mix(in srgb,var(--c-ok) 18%,transparent) !important}
+html:root .border-orange-800{border-color:color-mix(in srgb,var(--c-orange) 35%,transparent) !important}
+html:root .border-orange-800\/30{border-color:color-mix(in srgb,var(--c-orange) 18%,transparent) !important}
+html:root .border-orange-800\/40{border-color:color-mix(in srgb,var(--c-orange) 18%,transparent) !important}
+html:root .border-red-500{border-color:color-mix(in srgb,var(--c-bad) 55%,transparent) !important}
+html:root .border-red-600{border-color:color-mix(in srgb,var(--c-bad) 55%,transparent) !important}
+html:root .border-red-800{border-color:color-mix(in srgb,var(--c-bad) 35%,transparent) !important}
+html:root .border-red-800\/40{border-color:color-mix(in srgb,var(--c-bad) 18%,transparent) !important}
+html:root .border-sky-800{border-color:color-mix(in srgb,var(--c-info) 35%,transparent) !important}
+html:root .border-sky-800\/30{border-color:color-mix(in srgb,var(--c-info) 18%,transparent) !important}
+html:root .border-slate-600{border-color:var(--border-def) !important}
+html:root .border-slate-600\/60{border-color:color-mix(in srgb,var(--border-def) 60%,transparent) !important}
+html:root .border-slate-700{border-color:var(--border-def) !important}
+html:root .border-slate-700\/40{border-color:color-mix(in srgb,var(--border-def) 40%,transparent) !important}
+html:root .border-slate-700\/50{border-color:color-mix(in srgb,var(--border-def) 50%,transparent) !important}
+html:root .border-slate-700\/60{border-color:color-mix(in srgb,var(--border-def) 60%,transparent) !important}
+html:root .border-slate-800{border-color:var(--border-dim) !important}
+html:root .border-slate-800\/60{border-color:color-mix(in srgb,var(--border-dim) 60%,transparent) !important}
+html:root .border-slate-800\/70{border-color:color-mix(in srgb,var(--border-dim) 70%,transparent) !important}
+html:root .border-teal-600{border-color:color-mix(in srgb,var(--c-teal) 55%,transparent) !important}
+html:root .border-violet-600{border-color:color-mix(in srgb,var(--c-violet) 55%,transparent) !important}
+html:root .border-violet-700{border-color:color-mix(in srgb,var(--c-violet) 35%,transparent) !important}
+html:root .border-violet-800{border-color:color-mix(in srgb,var(--c-violet) 35%,transparent) !important}
+html:root .border-violet-800\/30{border-color:color-mix(in srgb,var(--c-violet) 18%,transparent) !important}
+html:root .border-violet-800\/40{border-color:color-mix(in srgb,var(--c-violet) 18%,transparent) !important}
+html:root .hover\:bg-amber-600:hover{background-color:light-dark(#b45309,#b7791f) !important}
+html:root .hover\:bg-emerald-500:hover{background-color:var(--accent-bg-h) !important}
+html:root .hover\:bg-emerald-600:hover{background-color:var(--accent-bg) !important}
+html:root .hover\:bg-emerald-900\/30:hover{background-color:color-mix(in srgb,var(--c-ok) 9%,transparent) !important}
+html:root .hover\:bg-emerald-950\/40:hover{background-color:color-mix(in srgb,var(--c-ok) 12%,transparent) !important}
+html:root .hover\:bg-slate-700:hover{background-color:var(--border-dim) !important}
+html:root .hover\:bg-slate-800:hover{background-color:var(--bg-raised) !important}
+html:root .hover\:bg-slate-800\/50:hover{background-color:color-mix(in srgb,var(--bg-raised) 50%,transparent) !important}
+html:root .hover\:bg-violet-500:hover{background-color:light-dark(#5b2fae,#8b66dc) !important}
+html:root .hover\:text-cyan-400:hover{color:var(--c-info) !important}
+html:root .hover\:text-emerald-300:hover{color:var(--c-ok) !important}
+html:root .hover\:text-red-400:hover{color:var(--c-bad) !important}
+html:root .hover\:text-slate-300:hover{color:var(--text-hi2) !important}
+html:root .hover\:text-violet-300:hover{color:var(--c-violet) !important}
+html:root .hover\:text-violet-400:hover{color:var(--c-violet) !important}
+html:root .hover\:text-white:hover{color:#ffffff !important}
+html:root .text-amber-100{color:var(--c-warn) !important}
+html:root .text-amber-300{color:var(--c-warn) !important}
+html:root .text-amber-300\/60{color:color-mix(in srgb,var(--c-warn) 60%,transparent) !important}
+html:root .text-amber-400{color:var(--c-warn) !important}
+html:root .text-cyan-300{color:var(--c-info) !important}
+html:root .text-cyan-400{color:var(--c-info) !important}
+html:root .text-emerald-100{color:var(--c-ok) !important}
+html:root .text-emerald-300{color:var(--c-ok) !important}
+html:root .text-emerald-400{color:var(--c-ok) !important}
+html:root .text-orange-300{color:var(--c-orange) !important}
+html:root .text-orange-400{color:var(--c-orange) !important}
+html:root .text-red-100{color:var(--c-bad) !important}
+html:root .text-red-300{color:var(--c-bad) !important}
+html:root .text-red-400{color:var(--c-bad) !important}
+html:root .text-sky-300{color:var(--c-info) !important}
+html:root .text-sky-400{color:var(--c-info) !important}
+html:root .text-slate-200{color:var(--text-hi) !important}
+html:root .text-slate-300{color:var(--text-hi2) !important}
+html:root .text-slate-400{color:var(--text-mid) !important}
+html:root .text-slate-500{color:var(--text-low) !important}
+html:root .text-slate-600{color:var(--text-low) !important}
+html:root .text-slate-900{color:var(--text-hi) !important}
+html:root .text-teal-400{color:var(--c-teal) !important}
+html:root .text-violet-300{color:var(--c-violet) !important}
+html:root .text-violet-400{color:var(--c-violet) !important}
+html:root .text-white{color:#ffffff !important}

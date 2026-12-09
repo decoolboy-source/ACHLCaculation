@@ -34,6 +34,10 @@ Nếu thấy dòng `✓ TẤT CẢ ... TEST ĐỀU PASS` — công thức tính 
 
 **Tự động trên GitHub:** đã cài sẵn `.github/workflows/test.yml` — nếu bạn dùng GitHub, mỗi lần tải code mới lên, GitHub tự động chạy bộ test này và báo dấu ✓ xanh hoặc ✗ đỏ ngay trên trang repository, không cần tự chạy `npm test` bằng tay.
 
+## Giao diện
+
+Theo chuẩn chung nasa-ui v2 của các công cụ decoolboy-source: một màu chủ đạo xanh NASA, sáng/tối theo hệ điều hành hoặc chọn trong menu ⋯ (khóa `nasa-ui:theme` dùng chung), font Be Vietnam Pro, chữ nhỏ nhất 13px. Màu viết bằng biến `light-dark()` trong khối `design-system` của `index.html`; trang báo cáo luôn nền trắng. Khi thêm lớp màu Tailwind mới (`text-…`, `bg-…`, `border-…`) cần thêm dòng quy đổi tương ứng trong `assets/nasa-ui/achl-theme.css`.
+
 ## Cấu trúc thư mục
 
 ```
@@ -45,6 +49,8 @@ src/
 manifest.json        — khai báo PWA (tên app, icon, màu sắc) để cài được như app thật
 sw.js                 — Service Worker — giúp app chạy offline sau lần mở đầu tiên
 icon.svg, icon-192.png, icon-512.png — icon app
+assets/nasa-ui/      — giao diện dùng chung nasa-ui v2: nasa-ui.js (sáng/tối, menu ⋯), icons.js, font BVP,
+                       achl-theme.css (quy đổi lớp màu Tailwind sang biến sáng/tối)
 tests/
   run-all.js         — chạy toàn bộ bộ test
   helpers/

@@ -77,7 +77,7 @@ module.exports = function(App, T){
       });
     });
 
-    test('Ngoài #report-preview, giao diện chính của app vẫn giữ đúng theme tối cho <th>/<td> (đảm bảo fix không làm hỏng UI chính)', () => {
+    test('Ngoài #report-preview, giao diện chính của app vẫn giữ đúng theme (biến sáng/tối) cho <th>/<td> (đảm bảo fix không làm hỏng UI chính)', () => {
       const doc = App.__dom.window.document;
       const win = App.__dom.window;
       // Tab Phụ Tải Nhiệt có bảng motor (ngoài #report-preview) — dùng làm mẫu kiểm tra UI chính.
@@ -85,9 +85,15 @@ module.exports = function(App, T){
       const allTh = [...doc.querySelectorAll('th')].filter(th => !th.closest('#report-preview'));
       const mainTh = allTh[0];
       assertTrue(!!mainTh, 'Phải tìm được ít nhất 1 <th> trong giao diện chính (ngoài báo cáo) để kiểm tra');
-      const bg = win.getComputedStyle(mainTh).backgroundColor;
-      assertEqual(bg, 'rgb(7, 19, 37)',
-        `<th> trong giao diện chính của app (ngoài báo cáo) phải vẫn giữ nền tối #071325 theo đúng theme — nhưng thực tế là ${bg}. Việc loại trừ #report-preview khỏi rule CSS không được ảnh hưởng tới phần còn lại của app.`);
+      // Từ chuẩn nasa-ui v2 (sáng/tối theo máy) nền <th> là biến var(--bg-input); JSDOM không tính var(),
+      // nên kiểm tra trực tiếp quy tắc CSS: rule th:not(#report-preview *) phải còn và dùng biến nền ô nhập.
+      const rule = [...doc.styleSheets].flatMap(ss => { try { return [...ss.cssRules]; } catch (e) { return []; } })
+        .find(r => r.selectorText && r.selectorText.includes('th:not(#report-preview'));
+      assertTrue(!!rule, 'Phải còn rule CSS th:not(#report-preview *) cho giao diện chính');
+      const bg = rule.style.getPropertyValue('background') || rule.style.getPropertyValue('background-color');
+      assertTrue(/var\(--bg-input\)/.test(bg),
+        `<th> trong giao diện chính của app (ngoài báo cáo) phải dùng nền var(--bg-input) theo theme — nhưng rule đang đặt "${bg}".`);
+      assertTrue(!!mainTh, 'mainTh');
     });
 
   });

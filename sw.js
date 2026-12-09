@@ -7,7 +7,7 @@
 // QUAN TRỌNG khi cập nhật app: đổi số ở CACHE_VERSION bên dưới mỗi khi bạn sửa code
 // và muốn người dùng nhận bản mới. Nếu không đổi, trình duyệt sẽ tiếp tục dùng bản
 // cache cũ vô thời hạn (vì đây chính là mục đích của cache — chạy offline được).
-const CACHE_VERSION = 'v15';
+const CACHE_VERSION = 'v16';
 const CACHE_PREFIX = 'ACHLCaculation-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'multihvac-';
@@ -37,6 +37,16 @@ const APP_SHELL = [
   './src/app-data.js',
   './src/app-calc.js',
   './src/app-ui.js',
+  './assets/nasa-ui/fonts.css',
+  './assets/nasa-ui/nasa-ui.js',
+  './assets/nasa-ui/icons.js',
+  './assets/nasa-ui/achl-theme.css',
+  './assets/nasa-ui/fonts/bvp-vi-400.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-600.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-700.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-400.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-600.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-700.woff2',
 ];
 
 // Thư viện ngoài: từ v14 đã nhúng trong vendor/ (nằm trong APP_SHELL), không tải từ CDN nữa.

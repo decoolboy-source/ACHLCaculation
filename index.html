@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MultiHVAC">
@@ -14,6 +14,9 @@
 <title>MultiHVAC Calculator — Cleanroom / Data Center / Phòng điện</title>
 <!-- Thư viện và font nhúng sẵn trong vendor/ (không gọi CDN khi chạy) — nguồn, phiên bản, giấy phép: vendor/README.md -->
 <link href="./vendor/fonts/fonts.css" rel="stylesheet">
+<link href="./assets/nasa-ui/fonts.css" rel="stylesheet">
+<script src="./assets/nasa-ui/nasa-ui.js"></script>
+<script src="./assets/nasa-ui/icons.js"></script>
 <script src="./vendor/lucide.min.js"></script>
 <script src="./vendor/jspdf.umd.min.js"></script>
 <script src="./vendor/html2canvas.min.js"></script>
@@ -24,11 +27,36 @@
 
 <style id="design-system">
 /* ═══ MultiHVAC Design System v2 — Dark Navy Professional Theme ══ */
-:root{
-  --bg-app:#060e1c; --bg-surface:#0c1a2e; --bg-raised:#122032;
-  --bg-input:#07111e; --border-dim:#1a3050; --border-def:#234168;
-  --border-hi:#10b981; --text-hi:#edf2f8; --text-mid:#8eaac2;
-  --text-low:#4a6680; --accent:#10b981; --accent-lt:#34d399;
+html:root{color-scheme:light dark}
+html:root[data-theme="light"]{color-scheme:light}
+html:root[data-theme="dark"]{color-scheme:dark}
+html:root{
+  --bg-app:light-dark(#f5f6f8,#0f1215);
+  --bg-surface:light-dark(#ffffff,#171b20);
+  --bg-raised:light-dark(#f3f4f7,#1e2329);
+  --bg-input:light-dark(#ffffff,#12161a);
+  --border-dim:light-dark(#e3e6eb,#2a3038);
+  --border-def:light-dark(#cdd2d9,#3c444e);
+  --text-hi:light-dark(#111827,#e9edf1);
+  --text-hi2:light-dark(#3f4856,#c8d0d8);
+  --text-mid:light-dark(#5b6573,#9ba5b0);
+  --text-low:light-dark(#8b94a1,#6c7682);
+  /* màu chủ đạo duy nhất: xanh NASA */
+  --accent:light-dark(#0a6ebd,#5cb8f5);
+  --accent-lt:light-dark(#085a9b,#82c9f8);
+  --accent-bg:light-dark(#0a6ebd,#2a7fc0);
+  --accent-bg-h:light-dark(#085a9b,#3a8fd0);
+  --border-hi:var(--accent);
+  /* màu ngữ nghĩa / phân loại số liệu */
+  --c-ok:light-dark(#146c3d,#3ccf7f);
+  --c-warn:light-dark(#8a5200,#f5b73a);
+  --c-bad:light-dark(#b42323,#ff6b70);
+  --c-bad-bg:light-dark(#b42323,#c0393d);
+  --c-info:light-dark(#175d7a,#4cc3e8);
+  --c-orange:light-dark(#a8460c,var(--c-orange));
+  --c-violet:light-dark(#6d3fc0,#c4a1fb);
+  --c-teal:light-dark(#0f766e,#2dd4bf);
+  --sans:"BVP","Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
 }
 
 /* Base */
@@ -103,16 +131,16 @@ select, textarea {
 }
 input:focus, select:focus, textarea:focus {
   border-color:var(--border-hi) !important;
-  box-shadow:0 0 0 3px rgba(16,185,129,.15) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent) !important;
 }
 input::placeholder, textarea::placeholder { color:var(--text-low) !important; opacity:1 !important; }
-select option { background:#0c1a2e; color:#edf2f8; }
+select option { background:var(--bg-surface); color:var(--text-hi); }
 
 /* ── Labels ── */
 label {
   display:block !important;
   color:var(--text-mid) !important;
-  font-size:11px !important;
+  font-size:13px !important;
   font-weight:600 !important;
   letter-spacing:.03em !important;
   margin-bottom:4px !important;
@@ -127,7 +155,7 @@ section[id^="panel-"] {
   overflow:hidden !important;
 }
 .panel-toggle {
-  background:linear-gradient(135deg,#122032 0%,#0c1a2e 100%) !important;
+  background:linear-gradient(135deg,var(--bg-raised) 0%,var(--bg-surface) 100%) !important;
   border-bottom:1px solid var(--border-dim) !important;
   padding:13px 16px !important;
   min-height:48px !important;
@@ -135,20 +163,20 @@ section[id^="panel-"] {
   width:100%; text-align:left; display:flex; align-items:center;
   justify-content:space-between; cursor:pointer;
 }
-.panel-toggle:hover { background:linear-gradient(135deg,#18293e 0%,#0f1f33 100%) !important; }
+.panel-toggle:hover { background:linear-gradient(135deg,var(--bg-raised) 0%,var(--bg-raised) 100%) !important; }
 .panel-body { padding:16px !important; background:var(--bg-surface) !important; }
 .panel-collapsed .panel-body { display:none !important; }
 
 /* ── Header ── */
 header {
-  background:rgba(6,14,28,.97) !important;
+  background:color-mix(in srgb,var(--bg-app) 97%,transparent) !important;
   border-bottom:1px solid var(--border-dim) !important;
   box-shadow:0 2px 12px rgba(0,0,0,.5) !important;
 }
 
 /* ── Sidebar ── */
 #sidebar {
-  background:rgba(6,14,28,.98) !important;
+  background:color-mix(in srgb,var(--bg-app) 98%,transparent) !important;
   border-right:1px solid var(--border-dim) !important;
 }
 .nav-btn {
@@ -164,14 +192,14 @@ header {
   width:100%; text-align:left; display:flex; align-items:center; gap:10px;
 }
 .nav-btn:hover {
-  background:rgba(16,185,129,.08) !important;
+  background:color-mix(in srgb,var(--accent) 8%,transparent) !important;
   color:var(--text-hi) !important;
-  border-color:rgba(16,185,129,.15) !important;
+  border-color:color-mix(in srgb,var(--accent) 15%,transparent) !important;
 }
 .nav-btn.tab-active {
-  background:rgba(16,185,129,.12) !important;
-  color:#34d399 !important;
-  border-color:rgba(16,185,129,.25) !important;
+  background:color-mix(in srgb,var(--accent) 12%,transparent) !important;
+  color:var(--c-ok) !important;
+  border-color:color-mix(in srgb,var(--accent) 25%,transparent) !important;
   font-weight:600 !important;
 }
 
@@ -180,15 +208,15 @@ header {
    báo cáo tự set màu nền/chữ riêng qua inline style (nền trắng/xám nhạt, chữ đen) để in ấn/PDF,
    nhưng "th{...!important}"/"td{...!important}" ở đây (thiết kế cho giao diện nền tối của app)
    có độ ưu tiên CSS cao hơn inline style thường — nên trước khi loại trừ, MỌI <th>/<td> trong
-   báo cáo bị ép về màu nền tối #071325 / chữ sáng gần trắng (--text-hi, --text-mid), đè lên màu
+   báo cáo bị ép về màu nền tối var(--bg-input) / chữ sáng gần trắng (--text-hi, --text-mid), đè lên màu
    báo cáo tự đặt. Kết quả: chữ báo cáo (đặc biệt các ô <td> dữ liệu) hoá ra gần-trắng-trên-nền-
    trắng — vô hình — dù code báo cáo đã set color:#111 rõ ràng trên từng phần tử. Đây là NGUYÊN
    NHÂN THẬT của lỗi "chữ trùng màu nền" tái diễn nhiều lần trước đây; các lần sửa trước chỉ thêm
    inline color tường minh (đúng nhưng không đủ, vì !important của rule này vẫn đè lên trên). */
 th:not(#report-preview *) {
-  background:#071325 !important;
+  background:var(--bg-input) !important;
   color:var(--text-mid) !important;
-  font-size:10px !important;
+  font-size:13px !important;
   font-weight:700 !important;
   text-transform:uppercase !important;
   letter-spacing:.05em !important;
@@ -196,41 +224,41 @@ th:not(#report-preview *) {
   border-bottom:1px solid var(--border-def) !important;
   white-space:nowrap !important;
 }
-td:not(#report-preview *) { border-bottom:1px solid rgba(26,48,80,.5) !important; color:var(--text-hi) !important; }
-tbody tr:hover td { background:rgba(16,185,129,.03) !important; }
-.zebra > tbody > tr:nth-child(even) td { background:rgba(7,19,37,.7) !important; }
+td:not(#report-preview *) { border-bottom:1px solid color-mix(in srgb,var(--border-dim) 50%,transparent) !important; color:var(--text-hi) !important; }
+tbody tr:hover td { background:color-mix(in srgb,var(--accent) 3%,transparent) !important; }
+.zebra > tbody > tr:nth-child(even) td { background:color-mix(in srgb,var(--bg-input) 70%,transparent) !important; }
 
 /* ── Room rows (floor hierarchy) ── */
 .room-hd {
-  background:linear-gradient(90deg,#0f1e30 0%,#0c1825 100%) !important;
-  border-bottom:1px solid #0f1e30 !important;
+  background:linear-gradient(90deg,var(--bg-surface) 0%,var(--bg-surface) 100%) !important;
+  border-bottom:1px solid var(--bg-surface) !important;
   transition:background .15s !important;
   cursor:pointer !important;
 }
-.room-hd:hover { background:linear-gradient(90deg,#152840 0%,#111f30 100%) !important; }
+.room-hd:hover { background:linear-gradient(90deg,var(--bg-raised) 0%,var(--bg-raised) 100%) !important; }
 .floor-header { cursor:default !important; }
 
 /* ── Mobile drawer ── */
 #mobile-drawer { backdrop-filter:blur(4px); }
-#mobile-nav { background:rgba(6,14,28,.98) !important; }
+#mobile-nav { background:color-mix(in srgb,var(--bg-app) 98%,transparent) !important; }
 
 /* ── Text colors ── */
-.text-emerald-400 { color:#34d399 !important; }
-.text-amber-400   { color:#fbbf24 !important; }
-.text-red-400     { color:#f87171 !important; }
-.text-cyan-400    { color:#22d3ee !important; }
-.text-violet-400  { color:#c084fc !important; }
-.text-slate-200   { color:#e2e8f0 !important; }
-.text-slate-300   { color:#c8d8e8 !important; }
+.text-emerald-400 { color:var(--c-ok) !important; }
+.text-amber-400   { color:var(--c-warn) !important; }
+.text-red-400     { color:var(--c-bad) !important; }
+.text-cyan-400    { color:var(--c-info) !important; }
+.text-violet-400  { color:var(--c-violet) !important; }
+.text-slate-200   { color:var(--text-hi) !important; }
+.text-slate-300   { color:var(--text-hi2) !important; }
 .text-slate-400   { color:var(--text-mid) !important; }
 .text-slate-500   { color:var(--text-low) !important; }
 .text-white       { color:#ffffff !important; }
 
 /* ── Buttons ── */
-button[style*="background:#059669"],
-button[style*="background:#0d7a4f"],
-button[style*="background:#b91c1c"],
-button[style*="background:#047857"] {
+button[style*="background:var(--accent-bg)"],
+button[style*="background:var(--accent-bg)"],
+button[style*="background:var(--c-bad-bg)"],
+button[style*="background:var(--accent-bg-h)"] {
   font-weight:600 !important;
 }
 
@@ -238,14 +266,14 @@ button[style*="background:#047857"] {
 .bg-slate-900\/60,
 .bg-base-900\/60,
 .bg-base-900\/50 {
-  background:rgba(7,17,30,.6) !important;
+  background:color-mix(in srgb,var(--bg-input) 60%,transparent) !important;
   border-radius:8px !important;
 }
 
 /* ── Scrollbars ── */
 ::-webkit-scrollbar { width:5px; height:5px; }
-::-webkit-scrollbar-thumb { background:#234168; border-radius:5px; }
-::-webkit-scrollbar-thumb:hover { background:#2d5280; }
+::-webkit-scrollbar-thumb { background:var(--border-def); border-radius:5px; }
+::-webkit-scrollbar-thumb:hover { background:var(--border-def); }
 ::-webkit-scrollbar-track { background:transparent; }
 
 /* ── Tab content ── */
@@ -256,7 +284,7 @@ button[style*="background:#047857"] {
 @media(max-width:640px){
   .panel-body { padding:12px !important; }
   .panel-toggle { padding:11px 14px !important; }
-  label { font-size:12px !important; }
+  label { font-size:13px !important; }
   input:not([type=checkbox]):not([type=radio]),
   select { font-size:14px !important; min-height:44px !important; }
 }
@@ -268,9 +296,9 @@ button[style*="background:#047857"] {
 #room-drawer-body input:not([type=checkbox]):not([type=radio]),
 #room-drawer-body select,
 #room-drawer-body textarea {
-  background:#07111e !important;
-  border:1.5px solid #234168 !important;
-  color:#edf2f8 !important;
+  background:var(--bg-input) !important;
+  border:1.5px solid var(--border-def) !important;
+  color:var(--text-hi) !important;
   border-radius:8px !important;
   padding:9px 12px !important;
   width:100% !important;
@@ -280,13 +308,13 @@ button[style*="background:#047857"] {
 }
 #room-drawer-body input:focus,
 #room-drawer-body select:focus {
-  border-color:#10b981 !important;
+  border-color:var(--accent) !important;
   outline:none !important;
-  box-shadow:0 0 0 3px rgba(16,185,129,.15) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent) !important;
 }
 #room-drawer-body label {
-  color:#8eaac2 !important;
-  font-size:11px !important;
+  color:var(--text-mid) !important;
+  font-size:13px !important;
   font-weight:600 !important;
   display:block !important;
   margin-bottom:4px !important;
@@ -295,16 +323,16 @@ button[style*="background:#047857"] {
 
 /* ── Room drawer ── */
 #room-drawer-panel {
-  background:#0c1a2e !important;
-  border-left:1px solid #1a3050 !important;
+  background:var(--bg-surface) !important;
+  border-left:1px solid var(--border-dim) !important;
 }
 
 /* ── Status bar ── */
 #status-bar {
-  background:rgba(6,14,28,.97) !important;
+  background:color-mix(in srgb,var(--bg-app) 97%,transparent) !important;
   border-top:1px solid var(--border-dim) !important;
   color:var(--text-low) !important;
-  font-size:11px !important;
+  font-size:13px !important;
 }
 
 /* ══ FIX 4: Duct table responsive + mobile touch scroll ══ */
@@ -336,9 +364,9 @@ button[style*="background:#047857"] {
 /* ── FIX: Dark mode input text visibility ── */
 .duct-table-wrapper input,
 .duct-table-wrapper select {
-  background: #07111e !important;
-  color: #edf2f8 !important;
-  border: 1.5px solid #234168 !important;
+  background: var(--bg-input) !important;
+  color: var(--text-hi) !important;
+  border: 1.5px solid var(--border-def) !important;
   border-radius: 6px !important;
   /* FIX: font-size 16px → tránh iOS auto-zoom làm vỡ layout */
   font-size: 16px !important;
@@ -349,7 +377,7 @@ button[style*="background:#047857"] {
 }
 .duct-table-wrapper input:focus,
 .duct-table-wrapper select:focus {
-  border-color: #10b981 !important;
+  border-color: var(--accent) !important;
   outline: none !important;
 }
 
@@ -358,31 +386,31 @@ button[style*="background:#047857"] {
   position: sticky !important;
   top: 0 !important;
   z-index: 3 !important;
-  background: #071325 !important;
+  background: var(--bg-input) !important;
 }
 .duct-table-wrapper th {
   white-space: nowrap !important;
   padding: 9px 8px !important;
-  font-size: 10px !important;
+  font-size:13px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: .05em !important;
-  color: #8eaac2 !important;
-  border-bottom: 1px solid #234168 !important;
+  color: var(--text-mid) !important;
+  border-bottom: 1px solid var(--border-def) !important;
 }
 .duct-table-wrapper td {
   vertical-align: top !important;
   padding: 6px 6px !important;
-  border-bottom: 1px solid rgba(26,48,80,.4) !important;
+  border-bottom: 1px solid color-mix(in srgb,var(--border-dim) 40%,transparent) !important;
 }
 .duct-table-wrapper tbody tr:hover td {
-  background: rgba(16,185,129,.03) !important;
+  background: color-mix(in srgb,var(--accent) 3%,transparent) !important;
 }
 
 /* Critical path row highlight */
 .duct-table-wrapper tr.is-critical { 
-  background: rgba(251,191,36,.04) !important;
-  border-left: 2px solid #fbbf24 !important;
+  background: color-mix(in srgb,var(--c-warn) 4%,transparent) !important;
+  border-left: 2px solid var(--c-warn) !important;
 }
 
 /* KEY: min-width:0 trên toàn bộ chain để chặn flex/grid stretch */
@@ -414,8 +442,8 @@ button[style*="background:#047857"] {
   display: none;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  color: #4a6680;
+  font-size:13px;
+  color: var(--text-low);
   margin-bottom: 6px;
 }
 @media (max-width: 768px) {
@@ -437,7 +465,7 @@ table input[data-brow], table select[data-brow] {
   border-radius:6px !important;
   color:var(--text-hi) !important;
   padding:6px 8px !important;
-  font-size:11px !important;
+  font-size:13px !important;
   min-height:32px !important;
 }
 
@@ -463,6 +491,7 @@ textarea::placeholder {
   color:var(--text-hi) !important;
 }
 </style>
+<link href="./assets/nasa-ui/achl-theme.css" rel="stylesheet">
 </head>
 <body class="bg-base-900 text-slate-200 min-h-screen pb-12"><script>window.addEventListener("unhandledrejection",function(e){var m=e.reason&&e.reason.message?e.reason.message:"";if(m.indexOf("non app-bound")>=0||m.indexOf("SecurityError")>=0){e.preventDefault();}},true);</script>
 
@@ -478,11 +507,11 @@ textarea::placeholder {
   <!-- Top bar -->
   <header id="app-header" class="sticky top-0 z-30 bg-base-800/90 backdrop-blur border-b border-slate-800 px-3 md:px-5 py-2.5 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2">
-      <button id="btn-hamburger" class="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-700/60 bg-emerald-950/30 hover:bg-emerald-900/30 text-emerald-400" aria-label="Menu điều hướng">
+      <button id="btn-hamburger" class="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300" aria-label="Menu điều hướng">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <span class="text-xs font-medium">Menu</span>
       </button>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-emerald-400"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
+      <span class="achl-app-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span>
       <div>
         <div class="font-semibold text-sm md:text-base leading-tight" data-i18n="app_title">MultiHVAC Calculator</div>
         <div class="text-[11px] text-slate-500 leading-tight" data-i18n="app_subtitle">Cleanroom · Data Center · Phòng điện</div>
@@ -499,8 +528,19 @@ textarea::placeholder {
       <button id="btn-cmdk-mobile" class="sm:hidden flex items-center gap-1 p-2 rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800" title="Tìm nhanh">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
+      <button id="btn-ui-menu" type="button" popovertarget="uiMenu" class="flex items-center p-2 rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800" aria-label="Menu" title="Menu"><i data-icon="ellipsis-vertical"></i></button>
+    </div>
+    <div id="uiMenu" class="ui-menu" popover>
+      <div class="ui-menu-label" data-ui-t="menuTheme">Giao diện</div>
+      <button type="button" class="ui-menu-item" data-theme-set="auto"><i data-icon="monitor"></i><span data-ui-t="themeAuto">Theo máy</span><i data-icon="check" class="ui-menu-check"></i></button>
+      <button type="button" class="ui-menu-item" data-theme-set="light"><i data-icon="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-icon="check" class="ui-menu-check"></i></button>
+      <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-icon="moon"></i><span data-ui-t="themeDark">Tối</span><i data-icon="check" class="ui-menu-check"></i></button>
+      <div class="ui-menu-sep"></div>
+      <button type="button" class="ui-menu-item" data-ui-install hidden><i data-icon="download"></i><span data-ui-t="install">Cài đặt app</span></button>
+      <a class="ui-menu-item" href="/cong-cu/"><i data-icon="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
     </div>
   </header>
+  <script>uiIconsMount(document.getElementById('app-header'));</script>
 
   <div class="flex flex-1 min-h-0">
     <!-- Sidebar nav -->
@@ -554,34 +594,34 @@ textarea::placeholder {
   <!-- Backdrop -->
   <div id="room-drawer-bd" style="position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(2px)" onclick="App.ui.heatload.closeDrawer()"></div>
   <!-- Panel -->
-  <div id="room-drawer-panel" style="position:absolute;right:0;top:0;height:100%;width:min(700px,100vw);background:#0c1a2e;border-left:1px solid #1a3050;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)">
+  <div id="room-drawer-panel" style="position:absolute;right:0;top:0;height:100%;width:min(700px,100vw);background:var(--bg-surface);border-left:1px solid var(--border-dim);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)">
     <!-- Header sticky -->
-    <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0d1f35;border-bottom:1px solid #1a3050;flex-shrink:0;min-height:52px">
-      <button id="room-drawer-close-btn" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:#122032;border:1px solid #1e3050;border-radius:7px;color:#8eaac2;cursor:pointer;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg-raised);border-bottom:1px solid var(--border-dim);flex-shrink:0;min-height:52px">
+      <button id="room-drawer-close-btn" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--bg-raised);border:1px solid var(--border-dim);border-radius:7px;color:var(--text-mid);cursor:pointer;flex-shrink:0">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
       <div style="flex:1;min-width:0">
-        <div id="room-drawer-title" style="font-size:14px;font-weight:700;color:#dde8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Thông tin phòng</div>
-        <div id="room-drawer-subtitle" style="font-size:11px;color:#4a6680;margin-top:1px"></div>
+        <div id="room-drawer-title" style="font-size:14px;font-weight:700;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Thông tin phòng</div>
+        <div id="room-drawer-subtitle" style="font-size:13px;color:var(--text-low);margin-top:1px"></div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
-        <button id="room-drawer-calc" style="display:flex;align-items:center;gap:5px;background:#0d7a4f;border:none;color:white;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer">
+        <button id="room-drawer-calc" style="display:flex;align-items:center;gap:5px;background:var(--accent-bg);border:none;color:white;border-radius:7px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>Tính
         </button>
-        <button id="room-drawer-save" style="display:flex;align-items:center;gap:5px;background:#059669;border:none;color:white;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer">
+        <button id="room-drawer-save" style="display:flex;align-items:center;gap:5px;background:var(--accent-bg);border:none;color:white;border-radius:7px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Lưu
         </button>
       </div>
     </div>
     <!-- KPI strip (sau khi tính) -->
-    <div id="room-drawer-kpi" style="display:none;padding:10px 16px;background:#071322;border-bottom:1px solid #1a3050;flex-shrink:0">
-      <div id="rd-kpi-stale" style="display:none;margin-bottom:6px;font-size:10px;color:#fbbf24;background:#78350f30;border:1px solid #92400e;border-radius:6px;padding:4px 8px">⚠ Đã đổi input sau lần tính gần nhất — số liệu dưới đây (và trong form) là CŨ. Bấm "Tính" để cập nhật.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;font-size:11px">
-        <div><span style="color:#4a6680">Q_coil</span><br><span id="rd-kpi-coil" style="font-family:monospace;font-size:14px;font-weight:700;color:#22d3ee">—</span></div>
-        <div><span style="color:#4a6680">Q_cấp gió</span><br><span id="rd-kpi-supply" style="font-family:monospace;font-size:13px;color:#34d399">—</span></div>
-        <div><span style="color:#4a6680">Q_tươi</span><br><span id="rd-kpi-fresh" style="font-family:monospace;font-size:13px;color:#c084fc">—</span></div>
-        <div><span style="color:#4a6680">ACH</span><br><span id="rd-kpi-ach" style="font-family:monospace;font-size:13px;color:#fbbf24">—</span></div>
-        <div><span style="color:#4a6680">Trạng thái</span><br><span id="rd-kpi-status" style="font-size:12px;font-weight:600">—</span></div>
+    <div id="room-drawer-kpi" style="display:none;padding:10px 16px;background:var(--bg-input);border-bottom:1px solid var(--border-dim);flex-shrink:0">
+      <div id="rd-kpi-stale" style="display:none;margin-bottom:6px;font-size:13px;color:var(--c-warn);background:color-mix(in srgb,var(--c-warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--c-warn) 50%,transparent);border-radius:6px;padding:4px 8px">⚠ Đã đổi input sau lần tính gần nhất — số liệu dưới đây (và trong form) là CŨ. Bấm "Tính" để cập nhật.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;font-size:13px">
+        <div><span style="color:var(--text-low)">Q_coil</span><br><span id="rd-kpi-coil" style="font-family:monospace;font-size:14px;font-weight:700;color:var(--c-info)">—</span></div>
+        <div><span style="color:var(--text-low)">Q_cấp gió</span><br><span id="rd-kpi-supply" style="font-family:monospace;font-size:13px;color:var(--c-ok)">—</span></div>
+        <div><span style="color:var(--text-low)">Q_tươi</span><br><span id="rd-kpi-fresh" style="font-family:monospace;font-size:13px;color:var(--c-violet)">—</span></div>
+        <div><span style="color:var(--text-low)">ACH</span><br><span id="rd-kpi-ach" style="font-family:monospace;font-size:13px;color:var(--c-warn)">—</span></div>
+        <div><span style="color:var(--text-low)">Trạng thái</span><br><span id="rd-kpi-status" style="font-size:13px;font-weight:600">—</span></div>
       </div>
     </div>
     <!-- Form body scrollable -->

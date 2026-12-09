@@ -118,12 +118,12 @@
       const modal=document.getElementById('modal-root');
       if(!modal){ onConfirm(); return; } // fallback nếu không có modal
       modal.innerHTML=`
-        <div style="background:#0d1f35;border:1px solid #1e3050;border-radius:12px;padding:20px;max-width:340px;width:calc(100vw - 40px)">
-          <h3 style="font-size:15px;font-weight:700;color:#edf2f8;margin-bottom:6px">${title}</h3>
-          ${message?`<p style="font-size:13px;color:#8eaac2;margin-bottom:16px">${message}</p>`:'<div style="height:12px"></div>'}
+        <div style="background:var(--bg-raised);border:1px solid var(--border-dim);border-radius:12px;padding:20px;max-width:340px;width:calc(100vw - 40px)">
+          <h3 style="font-size:15px;font-weight:700;color:var(--text-hi);margin-bottom:6px">${title}</h3>
+          ${message?`<p style="font-size:13px;color:var(--text-mid);margin-bottom:16px">${message}</p>`:'<div style="height:12px"></div>'}
           <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button id="sc-cancel" style="background:#122032;border:1px solid #234168;color:#8eaac2;border-radius:7px;padding:8px 16px;font-size:13px;cursor:pointer">${this.t('Hủy')}</button>
-            <button id="sc-ok" style="background:#b91c1c;border:none;color:white;border-radius:7px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer">${confirmLabel||this.t('Xác nhận')}</button>
+            <button id="sc-cancel" style="background:var(--bg-raised);border:1px solid var(--border-def);color:var(--text-mid);border-radius:7px;padding:8px 16px;font-size:13px;cursor:pointer">${this.t('Hủy')}</button>
+            <button id="sc-ok" style="background:var(--c-bad-bg);border:none;color:white;border-radius:7px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer">${confirmLabel||this.t('Xác nhận')}</button>
           </div>
         </div>`;
       modal.classList.remove('hidden');
@@ -173,17 +173,17 @@
         'server':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>',
         'cloud':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
       };
-      const ICON_COLORS={'thermometer':'#f87171','ruler':'#22d3ee','zap':'#fbbf24','wind':'#34d399','layers':'#c084fc','layers-2':'#34d399','cpu':'#22d3ee','git-branch':'#c084fc','file-down':'#fb923c','database':'#38bdf8','settings':'#94a3b8','bot':'#38bdf8','help-circle':'#38bdf8','book-open':'#94a3b8','info':'#64748b','layout-grid':'#34d399','server':'#22d3ee','cloud':'#38bdf8'};
-      const c=ICON_COLORS[iconName]||'#8eaac2';
+      const ICON_COLORS={'thermometer':'var(--c-bad)','ruler':'var(--c-info)','zap':'var(--c-warn)','wind':'var(--c-ok)','layers':'var(--c-violet)','layers-2':'var(--c-ok)','cpu':'var(--c-info)','git-branch':'var(--c-violet)','file-down':'var(--c-orange)','database':'var(--c-info)','settings':'var(--text-mid)','bot':'var(--c-info)','help-circle':'var(--c-info)','book-open':'var(--text-mid)','info':'var(--text-low)','layout-grid':'var(--c-ok)','server':'var(--c-info)','cloud':'var(--c-info)'};
+      const c=ICON_COLORS[iconName]||'var(--text-mid)';
       const svg=ICONS[iconName]||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>';
       return `
       <section id="panel-${id}" class="bg-panel-800/60 border border-slate-800 rounded-xl" style="overflow:hidden">
         <button class="panel-toggle w-full flex items-center justify-between px-4 text-left" style="min-height:48px">
           <span class="flex items-center gap-2.5">
             <span style="color:${c};width:16px;height:16px;display:inline-flex;flex-shrink:0">${svg}</span>
-            <span class="font-semibold" style="font-size:13px;color:#e8edf5">${this.t(titleKey)}</span>
+            <span class="font-semibold" style="font-size:13px;color:var(--text-hi)">${this.t(titleKey)}</span>
           </span>
-          <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3a5470" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--border-def);flex-shrink:0;transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="panel-body border-t border-slate-800/70">${bodyHtml}</div>
       </section>`;
@@ -262,11 +262,11 @@
         </div>
         <div class="space-y-4">
           <div class="bg-panel-800/60 border border-slate-800 rounded-xl p-4">
-            <button id="btn-duct-calc" style="width:100%;background:#059669;color:#ffffff;border:none;border-radius:10px;padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;-webkit-appearance:none">
+            <button id="btn-duct-calc" style="width:100%;background:var(--accent-bg);color:#ffffff;border:none;border-radius:10px;padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;-webkit-appearance:none">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span style="color:#ffffff;font-size:14px;font-weight:700">${App.ui.t('Tính ống gió')}</span>
             </button>
-            <p style="font-size:11px;color:#4a6680;margin-top:6px;text-align:center">${App.ui.t('Ctrl+Enter để tính nhanh')}</p>
+            <p style="font-size:13px;color:var(--text-low);margin-top:6px;text-align:center">${App.ui.t('Ctrl+Enter để tính nhanh')}</p>
           </div>
           <div id="duct-results" style="scroll-margin-top:80px"></div>
           <div id="duct-diag"></div>
@@ -312,10 +312,10 @@
             <!-- Nút thêm nhánh theo từng thiết bị -->
           ${(App.state.hlEquipGroups||[]).length>0?`
           <div style="margin-bottom:10px">
-            <p style="font-size:10px;color:#4a6680;margin-bottom:6px">${App.ui.t('Thêm nhánh ống nhanh theo thiết bị:')}</p>
+            <p style="font-size:13px;color:var(--text-low);margin-bottom:6px">${App.ui.t('Thêm nhánh ống nhanh theo thiết bị:')}</p>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               ${(App.state.hlEquipGroups||[]).map(g=>`
-                <button data-quick-branch="${g.id}" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#34d399;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer">
+                <button data-quick-branch="${g.id}" style="background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);color:var(--c-ok);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;cursor:pointer">
                   + ${g.equipType||'AHU'} ${g.name}: ${App.ui.t('Nhánh ống')}
                 </button>`).join('')}
             </div>
@@ -385,7 +385,7 @@
         const localPa=b._result?.localPa||0;
         const advOpen=advSet.has(b.id);
         const childrenHtml=(node.children||[]).map(c=>renderNode(c, depth+1)).join('');
-        return `<div style="${depth>0?'margin-left:16px;border-left:2px solid #1a3050;padding-left:10px;':''}">
+        return `<div style="${depth>0?'margin-left:16px;border-left:2px solid var(--border-dim);padding-left:10px;':''}">
           <div class="border rounded-lg p-2.5 space-y-2 ${isCP?'border-amber-500 bg-amber-950/20':'border-slate-700/50'}" data-bidx="${i}">
             <div class="flex items-center gap-2">
               <input data-brow="name" value="${b.name||App.ui.t('Nhánh {n}',{n:i+1})}" placeholder="${App.ui.t('Tên nhánh')}"
@@ -914,7 +914,7 @@
       const root = document.getElementById('panel-admin');
       root.innerHTML = `
         ${App.ui.panelShell('exportimport','Export / Import dữ liệu dự án','file-down', `
-          <p style="font-size:11px;color:#4a6680;margin-bottom:8px">${App.ui.t('Tạo/quản lý dự án trong')} <b style="color:#34d399">${App.ui.t('tab_project')}</b>. ${App.ui.t('Dùng Export/Import để sao lưu hoặc chuyển dự án hiện tại giữa các máy.')}</p>
+          <p style="font-size:13px;color:var(--text-low);margin-bottom:8px">${App.ui.t('Tạo/quản lý dự án trong')} <b style="color:var(--c-ok)">${App.ui.t('tab_project')}</b>. ${App.ui.t('Dùng Export/Import để sao lưu hoặc chuyển dự án hiện tại giữa các máy.')}</p>
           <div class="flex gap-2">
             <button id="btn-export-json" class="border border-slate-700 rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></i> ${App.ui.t('Xuất dữ liệu')}</button>
             <button id="btn-import-json" class="border border-slate-700 rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> ${App.ui.t('Nhập dữ liệu')}</button>
@@ -937,15 +937,15 @@
     equipCatalogHtml(){
       const catalog=App.state.equipCatalog||[];
       const rows=catalog.map((e,i)=>`
-        <tr style="border-bottom:1px solid rgba(26,48,80,.4)">
-          <td style="padding:7px 8px;color:#8eaac2;font-size:11px">${e.type||'—'}</td>
-          <td style="padding:7px 8px;color:#edf2f8;font-weight:600;font-size:11px">${e.model||'—'}</td>
-          <td style="padding:7px 8px;font-family:monospace;color:#22d3ee;font-size:11px">${e.qKW!=null?e.qKW+' kW':'—'}</td>
-          <td style="padding:7px 8px;font-family:monospace;color:#34d399;font-size:11px">${e.airflowM3h!=null?e.airflowM3h+' m³/h':'—'}</td>
-          <td style="padding:7px 8px;color:#8eaac2;font-size:11px">${e.manufacturer||'—'}</td>
-          <td style="padding:7px 8px;color:#4a6680;font-size:10px">${e.note||''}</td>
+        <tr style="border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent)">
+          <td style="padding:7px 8px;color:var(--text-mid);font-size:13px">${e.type||'—'}</td>
+          <td style="padding:7px 8px;color:var(--text-hi);font-weight:600;font-size:13px">${e.model||'—'}</td>
+          <td style="padding:7px 8px;font-family:monospace;color:var(--c-info);font-size:13px">${e.qKW!=null?e.qKW+' kW':'—'}</td>
+          <td style="padding:7px 8px;font-family:monospace;color:var(--c-ok);font-size:13px">${e.airflowM3h!=null?e.airflowM3h+' m³/h':'—'}</td>
+          <td style="padding:7px 8px;color:var(--text-mid);font-size:13px">${e.manufacturer||'—'}</td>
+          <td style="padding:7px 8px;color:var(--text-low);font-size:13px">${e.note||''}</td>
           <td style="padding:4px">
-            <button data-del-equip="${i}" style="background:none;border:none;color:#3a5070;cursor:pointer;padding:3px">
+            <button data-del-equip="${i}" style="background:none;border:none;color:var(--border-def);cursor:pointer;padding:3px">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
             </button>
           </td>
@@ -961,23 +961,23 @@
           <div><label>${App.ui.t('Lưu lượng (m³/h)')}</label><input id="eq-flow" type="number" placeholder="1000" style="width:90px"></div>
           <div><label>${App.ui.t('Nhà sản xuất')}</label><input id="eq-mfr" type="text" placeholder="Daikin" style="width:90px"></div>
           <div><label>${App.ui.t('Ghi chú')}</label><input id="eq-note" type="text" placeholder="" style="width:100px"></div>
-          <button id="btn-add-equip" style="background:#059669;border:none;color:white;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer">+ ${App.ui.t('add')}</button>
+          <button id="btn-add-equip" style="background:var(--accent-bg);border:none;color:white;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">+ ${App.ui.t('add')}</button>
         </div>`;
       return addForm+(catalog.length?`
         <div style="overflow-x:auto">
           <table style="width:100%;border-collapse:collapse;min-width:600px">
-            <thead><tr style="background:#071325">
-              <th style="padding:8px;text-align:left;color:#8eaac2;font-size:10px">${App.ui.t('Loại')}</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">Model</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">Q (kW)</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">${App.ui.t('Lưu lượng')}</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">${App.ui.t('Nhà SX')}</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">${App.ui.t('Ghi chú')}</th>
+            <thead><tr style="background:var(--bg-input)">
+              <th style="padding:8px;text-align:left;color:var(--text-mid);font-size:13px">${App.ui.t('Loại')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">Model</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">Q (kW)</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">${App.ui.t('Lưu lượng')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">${App.ui.t('Nhà SX')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">${App.ui.t('Ghi chú')}</th>
               <th style="width:30px"></th>
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>
-        </div>`:`<p style="color:#3a5470;font-size:12px;text-align:center;padding:20px">${App.ui.t('Chưa có thiết bị. Điền form phía trên để thêm.')}</p>`);
+        </div>`:`<p style="color:var(--border-def);font-size:13px;text-align:center;padding:20px">${App.ui.t('Chưa có thiết bị. Điền form phía trên để thêm.')}</p>`);
     },
     // ── Danh mục loại phòng & Nhóm áp suất ──────────────────────────────────
     // Bảng tổng hợp toàn bộ BUILDING_TYPES (built-in + EXTRA + tự thêm), nhóm theo
@@ -988,26 +988,26 @@
       const customIds = new Set((App.state.customBuildingTypes||[]).map(b=>b.id));
       const all = App.data.BUILDING_TYPES||[];
       const pgMeta = {
-        positive:{label:'▲ '+App.ui.t('Nhóm áp dương'),color:'#34d399'},
-        neutral: {label:'■ '+App.ui.t('Nhóm áp trung hòa'),color:'#94a3b8'},
-        negative:{label:'▼ '+App.ui.t('Nhóm áp âm'),color:'#fb923c'},
+        positive:{label:'▲ '+App.ui.t('Nhóm áp dương'),color:'var(--c-ok)'},
+        neutral: {label:'■ '+App.ui.t('Nhóm áp trung hòa'),color:'var(--text-mid)'},
+        negative:{label:'▼ '+App.ui.t('Nhóm áp âm'),color:'var(--c-orange)'},
       };
       const rowHtml=(b)=>{
         const isHidden = hidden.includes(b.id);
         const isCustom = customIds.has(b.id);
         return `
-        <tr style="border-bottom:1px solid rgba(26,48,80,.4);${isHidden?'opacity:.45':''}">
-          <td style="padding:6px 8px;color:#edf2f8;font-size:11px;font-weight:500">${b.name}${isCustom?` <span style="color:#38bdf8;font-size:9px">· ${App.ui.t('tự thêm')}</span>`:''}${isHidden?` <span style="color:#fb923c;font-size:9px">· ${App.ui.t('đã ẩn')}</span>`:''}</td>
-          <td style="padding:6px 8px;color:#8eaac2;font-size:11px;text-align:right;font-family:monospace">${b.freshAirLsP!=null?b.freshAirLsP:(b.freshAirPerFixture?App.ui.t('—(theo TB)'):'—')}</td>
-          <td style="padding:6px 8px;color:#8eaac2;font-size:11px;text-align:right;font-family:monospace">${b.deltaPPa!=null?(b.deltaPPa>0?'+':'')+b.deltaPPa:'—'}</td>
-          <td style="padding:6px 8px;font-size:10px;text-align:center">${b.hasLocalExhaust?`<span style="color:#fbbf24">${App.ui.t('có')}</span>`:'<span style="color:#3a5070">—</span>'}</td>
-          <td style="padding:6px 8px;color:#4a6680;font-size:9px;max-width:180px">${(b.stdRef||'').slice(0,50)}</td>
+        <tr style="border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent);${isHidden?'opacity:.45':''}">
+          <td style="padding:6px 8px;color:var(--text-hi);font-size:13px;font-weight:500">${b.name}${isCustom?` <span style="color:var(--c-info);font-size:13px">· ${App.ui.t('tự thêm')}</span>`:''}${isHidden?` <span style="color:var(--c-orange);font-size:13px">· ${App.ui.t('đã ẩn')}</span>`:''}</td>
+          <td style="padding:6px 8px;color:var(--text-mid);font-size:13px;text-align:right;font-family:monospace">${b.freshAirLsP!=null?b.freshAirLsP:(b.freshAirPerFixture?App.ui.t('—(theo TB)'):'—')}</td>
+          <td style="padding:6px 8px;color:var(--text-mid);font-size:13px;text-align:right;font-family:monospace">${b.deltaPPa!=null?(b.deltaPPa>0?'+':'')+b.deltaPPa:'—'}</td>
+          <td style="padding:6px 8px;font-size:13px;text-align:center">${b.hasLocalExhaust?`<span style="color:var(--c-warn)">${App.ui.t('có')}</span>`:'<span style="color:var(--border-def)">—</span>'}</td>
+          <td style="padding:6px 8px;color:var(--text-low);font-size:13px;max-width:180px">${(b.stdRef||'').slice(0,50)}</td>
           <td style="padding:4px;text-align:right;white-space:nowrap">
             ${isCustom
-              ? `<button data-del-roomtype="${b.id}" title="${App.ui.t('Xóa hẳn (phòng tự thêm)')}" style="background:none;border:none;color:#f87171;cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`
+              ? `<button data-del-roomtype="${b.id}" title="${App.ui.t('Xóa hẳn (phòng tự thêm)')}" style="background:none;border:none;color:var(--c-bad);cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`
               : (isHidden
-                ? `<button data-restore-roomtype="${b.id}" title="${App.ui.t('Khôi phục')}" style="background:none;border:none;color:#34d399;cursor:pointer;padding:3px;font-size:10px">↺ ${App.ui.t('Khôi phục')}</button>`
-                : `<button data-hide-roomtype="${b.id}" title="${App.ui.t('Ẩn khỏi dropdown chọn')}" style="background:none;border:none;color:#3a5070;cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`)
+                ? `<button data-restore-roomtype="${b.id}" title="${App.ui.t('Khôi phục')}" style="background:none;border:none;color:var(--c-ok);cursor:pointer;padding:3px;font-size:13px">↺ ${App.ui.t('Khôi phục')}</button>`
+                : `<button data-hide-roomtype="${b.id}" title="${App.ui.t('Ẩn khỏi dropdown chọn')}" style="background:none;border:none;color:var(--border-def);cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`)
             }
           </td>
         </tr>`;
@@ -1017,38 +1017,38 @@
         if(!rooms.length) return '';
         const meta=pgMeta[pg];
         return `
-        <tr><td colspan="6" style="padding:10px 8px 4px;color:${meta.color};font-size:11px;font-weight:700;letter-spacing:.02em">${meta.label} (${App.ui.t('{n} phòng',{n:rooms.length})})</td></tr>
+        <tr><td colspan="6" style="padding:10px 8px 4px;color:${meta.color};font-size:13px;font-weight:700;letter-spacing:.02em">${meta.label} (${App.ui.t('{n} phòng',{n:rooms.length})})</td></tr>
         ${rooms.map(rowHtml).join('')}`;
       };
       const table = `
         <div class="overflow-x-auto">
           <table style="width:100%;border-collapse:collapse;min-width:600px">
-            <thead><tr style="background:#071325">
-              <th style="padding:8px;text-align:left;color:#8eaac2;font-size:10px">${App.ui.t('Tên phòng')}</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">${App.ui.t('Gió tươi')}<br>(L/s/${App.ui.t('người')})</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">ΔP<br>(Pa)</th>
-              <th style="padding:8px;color:#8eaac2;font-size:10px">${App.ui.t('Gió thải<br>cục bộ')}</th>
-              <th style="padding:8px;text-align:left;color:#8eaac2;font-size:10px">${App.ui.t('Nguồn chuẩn')}</th>
+            <thead><tr style="background:var(--bg-input)">
+              <th style="padding:8px;text-align:left;color:var(--text-mid);font-size:13px">${App.ui.t('Tên phòng')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">${App.ui.t('Gió tươi')}<br>(L/s/${App.ui.t('người')})</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">ΔP<br>(Pa)</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px">${App.ui.t('Gió thải<br>cục bộ')}</th>
+              <th style="padding:8px;text-align:left;color:var(--text-mid);font-size:13px">${App.ui.t('Nguồn chuẩn')}</th>
               <th style="width:40px"></th>
             </tr></thead>
             <tbody>${section('positive')}${section('neutral')}${section('negative')}</tbody>
           </table>
         </div>`;
       const addForm=`
-        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid rgba(26,48,80,.4)">
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t('Tên phòng')} *</label><br><input id="rt-name" type="text" placeholder="${App.ui.t('VD: Phòng lưu trữ hồ sơ')}" style="width:170px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8"></div>
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t('Nhóm áp suất')}</label><br>
-            <select id="rt-pgroup" style="width:100px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent)">
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t('Tên phòng')} *</label><br><input id="rt-name" type="text" placeholder="${App.ui.t('VD: Phòng lưu trữ hồ sơ')}" style="width:170px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)"></div>
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t('Nhóm áp suất')}</label><br>
+            <select id="rt-pgroup" style="width:100px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)">
               <option value="positive">${App.ui.t('Dương')}</option><option value="neutral" selected>${App.ui.t('Trung hòa')}</option><option value="negative">${App.ui.t('Âm')}</option>
             </select></div>
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t('Gió tươi (L/s/người)')}</label><br><input id="rt-fresh" type="number" step="0.1" placeholder="8.5" style="width:80px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8"></div>
-          <div><label style="font-size:10px;color:#8eaac2">ΔP (Pa)</label><br><input id="rt-dp" type="number" step="1" placeholder="0" style="width:70px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8"></div>
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t('ACH mặc định')}</label><br><input id="rt-ach" type="number" step="1" placeholder="8" style="width:70px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8"></div>
-          <div style="display:flex;align-items:center;gap:5px;padding-bottom:7px"><input id="rt-exhaust" type="checkbox" style="width:14px;height:14px"><label for="rt-exhaust" style="font-size:10px;color:#8eaac2">${App.ui.t('Có gió thải cục bộ')}</label></div>
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t('Nguồn chuẩn')}</label><br><input id="rt-stdref" type="text" placeholder="VD: TCVN 5687:2010" style="width:150px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8"></div>
-          <button id="btn-add-roomtype" style="background:#059669;border:none;color:white;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer">+ ${App.ui.t('Thêm loại phòng')}</button>
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t('Gió tươi (L/s/người)')}</label><br><input id="rt-fresh" type="number" step="0.1" placeholder="8.5" style="width:80px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)"></div>
+          <div><label style="font-size:13px;color:var(--text-mid)">ΔP (Pa)</label><br><input id="rt-dp" type="number" step="1" placeholder="0" style="width:70px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)"></div>
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t('ACH mặc định')}</label><br><input id="rt-ach" type="number" step="1" placeholder="8" style="width:70px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)"></div>
+          <div style="display:flex;align-items:center;gap:5px;padding-bottom:7px"><input id="rt-exhaust" type="checkbox" style="width:14px;height:14px"><label for="rt-exhaust" style="font-size:13px;color:var(--text-mid)">${App.ui.t('Có gió thải cục bộ')}</label></div>
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t('Nguồn chuẩn')}</label><br><input id="rt-stdref" type="text" placeholder="VD: TCVN 5687:2010" style="width:150px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)"></div>
+          <button id="btn-add-roomtype" style="background:var(--accent-bg);border:none;color:white;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">+ ${App.ui.t('Thêm loại phòng')}</button>
         </div>`;
-      return `<p style="font-size:11px;color:#4a6680;margin-bottom:8px">${App.ui.t('Nhóm theo dấu ΔP thiết kế. "Ẩn" với phòng có sẵn chỉ gỡ khỏi dropdown chọn — không xóa dữ liệu gốc, phòng đã tạo trước đó vẫn tính đúng.')}</p>`
+      return `<p style="font-size:13px;color:var(--text-low);margin-bottom:8px">${App.ui.t('Nhóm theo dấu ΔP thiết kế. "Ẩn" với phòng có sẵn chỉ gỡ khỏi dropdown chọn — không xóa dữ liệu gốc, phòng đã tạo trước đó vẫn tính đúng.')}</p>`
         + addForm + table;
     },
 
@@ -1064,14 +1064,14 @@
         const key=item[meta.idField];
         const isHidden=hidden.includes(key), isCustom=customIds.has(key);
         return `
-        <tr style="border-bottom:1px solid rgba(26,48,80,.4);${isHidden?'opacity:.45':''}">
-          ${meta.fields.map(f=>`<td style="padding:6px 8px;color:${f.key==='name'?'#edf2f8':'#8eaac2'};font-size:11px;${f.key==='name'?'font-weight:500':'text-align:right;font-family:monospace'}">${item[f.key]??'—'}${f.key==='name'&&isCustom?` <span style="color:#38bdf8;font-size:9px">· ${App.ui.t('tự thêm')}</span>`:''}${f.key==='name'&&isHidden?` <span style="color:#fb923c;font-size:9px">· ${App.ui.t('đã ẩn')}</span>`:''}</td>`).join('')}
+        <tr style="border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent);${isHidden?'opacity:.45':''}">
+          ${meta.fields.map(f=>`<td style="padding:6px 8px;color:${f.key==='name'?'var(--text-hi)':'var(--text-mid)'};font-size:13px;${f.key==='name'?'font-weight:500':'text-align:right;font-family:monospace'}">${item[f.key]??'—'}${f.key==='name'&&isCustom?` <span style="color:var(--c-info);font-size:13px">· ${App.ui.t('tự thêm')}</span>`:''}${f.key==='name'&&isHidden?` <span style="color:var(--c-orange);font-size:13px">· ${App.ui.t('đã ẩn')}</span>`:''}</td>`).join('')}
           <td style="padding:4px;text-align:right;white-space:nowrap">
             ${isCustom
-              ? `<button data-del-mat="${catKey}:${key}" title="${App.ui.t('Xóa hẳn (tự thêm)')}" style="background:none;border:none;color:#f87171;cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`
+              ? `<button data-del-mat="${catKey}:${key}" title="${App.ui.t('Xóa hẳn (tự thêm)')}" style="background:none;border:none;color:var(--c-bad);cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`
               : (isHidden
-                ? `<button data-restore-mat="${catKey}:${key}" title="${App.ui.t('Khôi phục')}" style="background:none;border:none;color:#34d399;cursor:pointer;padding:3px;font-size:10px">↺</button>`
-                : `<button data-hide-mat="${catKey}:${key}" title="${App.ui.t('Ẩn khỏi dropdown chọn')}" style="background:none;border:none;color:#3a5070;cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`)
+                ? `<button data-restore-mat="${catKey}:${key}" title="${App.ui.t('Khôi phục')}" style="background:none;border:none;color:var(--c-ok);cursor:pointer;padding:3px;font-size:13px">↺</button>`
+                : `<button data-hide-mat="${catKey}:${key}" title="${App.ui.t('Ẩn khỏi dropdown chọn')}" style="background:none;border:none;color:var(--border-def);cursor:pointer;padding:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`)
             }
           </td>
         </tr>`;
@@ -1079,22 +1079,22 @@
       const table=`
         <div class="overflow-x-auto">
           <table style="width:100%;border-collapse:collapse;min-width:500px">
-            <thead><tr style="background:#071325">
-              ${meta.fields.map(f=>`<th style="padding:8px;${f.key==='name'?'text-align:left':''};color:#8eaac2;font-size:10px;${f.width?'width:'+f.width+'px':''}">${App.ui.t(f.label)}</th>`).join('')}
+            <thead><tr style="background:var(--bg-input)">
+              ${meta.fields.map(f=>`<th style="padding:8px;${f.key==='name'?'text-align:left':''};color:var(--text-mid);font-size:13px;${f.width?'width:'+f.width+'px':''}">${App.ui.t(f.label)}</th>`).join('')}
               <th style="width:40px"></th>
             </tr></thead>
             <tbody>${arr.map(rowHtml).join('')}</tbody>
           </table>
         </div>`;
       const addForm=`
-        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid rgba(26,48,80,.4)">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent)">
           ${meta.fields.map(f=>`
-          <div><label style="font-size:10px;color:#8eaac2">${App.ui.t(f.label)}${f.key==='name'?' *':''}</label><br>
-            <input id="mat-${catKey}-${f.key}" type="${f.type}" ${f.step?'step="'+f.step+'"':''} placeholder="${f.placeholder?App.ui.t(f.placeholder):''}" style="width:${f.width||130}px;background:#0b1420;border:1px solid #1a3050;border-radius:6px;padding:6px 8px;font-size:11px;color:#edf2f8">
+          <div><label style="font-size:13px;color:var(--text-mid)">${App.ui.t(f.label)}${f.key==='name'?' *':''}</label><br>
+            <input id="mat-${catKey}-${f.key}" type="${f.type}" ${f.step?'step="'+f.step+'"':''} placeholder="${f.placeholder?App.ui.t(f.placeholder):''}" style="width:${f.width||130}px;background:var(--bg-input);border:1px solid var(--border-dim);border-radius:6px;padding:6px 8px;font-size:13px;color:var(--text-hi)">
           </div>`).join('')}
-          <button data-add-mat="${catKey}" style="background:#059669;border:none;color:white;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer">+ ${App.ui.t('add')}</button>
+          <button data-add-mat="${catKey}" style="background:var(--accent-bg);border:none;color:white;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">+ ${App.ui.t('add')}</button>
         </div>`;
-      return `<p style="font-size:11px;color:#4a6680;margin-bottom:8px">${App.ui.t('"Ẩn" với vật liệu có sẵn chỉ gỡ khỏi dropdown chọn — không xóa dữ liệu gốc, phòng/hạng mục đã dùng vật liệu này vẫn tính đúng.')}</p>`
+      return `<p style="font-size:13px;color:var(--text-low);margin-bottom:8px">${App.ui.t('"Ẩn" với vật liệu có sẵn chỉ gỡ khỏi dropdown chọn — không xóa dữ liệu gốc, phòng/hạng mục đã dùng vật liệu này vẫn tính đúng.')}</p>`
         + addForm + table;
     },
 
@@ -1107,11 +1107,11 @@
           <td class="px-2 py-1"><input data-eref="eta" type="number" step="0.001" value="${r.eta??''}" class="w-20 bg-base-900 border border-slate-700 rounded px-1.5 py-1 text-xs font-mono-data text-right eref-input" readonly style="opacity:.6;cursor:not-allowed"></td>
         </tr>`).join('');
       return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-          <span style="background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.25);color:#fb923c;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700">📝 ${App.ui.t('CÓ THỂ CHỈNH SỬA')}</span>
-          <button id="btn-toggle-eref-edit" style="background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);color:#38bdf8;border-radius:5px;padding:3px 10px;font-size:10px;font-weight:600;cursor:pointer">
+          <span style="background:color-mix(in srgb,var(--c-orange) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-orange) 25%,transparent);color:var(--c-orange);border-radius:5px;padding:3px 8px;font-size:13px;font-weight:700">📝 ${App.ui.t('CÓ THỂ CHỈNH SỬA')}</span>
+          <button id="btn-toggle-eref-edit" style="background:color-mix(in srgb,var(--c-info) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-info) 20%,transparent);color:var(--c-info);border-radius:5px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer">
             ✏ ${App.ui.t('Mở khóa để sửa')}
           </button>
-          <span style="font-size:11px;color:#4a6680">${App.ui.t('Giá trị tham khảo chung — chỉnh sửa theo datasheet thực tế.')}</span>
+          <span style="font-size:13px;color:var(--text-low)">${App.ui.t('Giá trị tham khảo chung — chỉnh sửa theo datasheet thực tế.')}</span>
         </div>
         <p class="text-[11px] text-amber-400 mb-2 flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></i> ${App.ui.t('Giá trị tham khảo chung — chỉnh sửa theo datasheet thiết bị thực tế của dự án.')}</p>
         <div class="overflow-x-auto"><table class="zebra w-full text-xs">
@@ -1126,8 +1126,8 @@
         <td class="px-2 py-1 text-right font-mono-data">${c.tv}</td><td class="px-2 py-1 text-right font-mono-data">${c.tt}</td>
         <td class="px-2 py-1 text-right font-mono-data">${c.tn}</td><td class="px-2 py-1 text-right font-mono-data">${c.rh}%</td></tr>`).join('');
       return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-          <span style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#34d399;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700">🔒 ${App.ui.t('CHỈ ĐỌC — Tiêu chuẩn QCVN')}</span>
-          <span style="font-size:11px;color:#4a6680">${App.ui.t('Dữ liệu chuẩn không chỉnh sửa. Import CSV để cập nhật.')}</span>
+          <span style="background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);color:var(--c-ok);border-radius:5px;padding:3px 8px;font-size:13px;font-weight:700">🔒 ${App.ui.t('CHỈ ĐỌC — Tiêu chuẩn QCVN')}</span>
+          <span style="font-size:13px;color:var(--text-low)">${App.ui.t('Dữ liệu chuẩn không chỉnh sửa. Import CSV để cập nhật.')}</span>
         </div>
         <p class="text-[11px] text-amber-400 mb-2 flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></i> ${App.ui.t('Nguồn: QCVN 02:2022/BXD, Phụ lục A (63 tỉnh thành). Các tỉnh không có trạm khí tượng riêng trong QCVN (đánh dấu "mượn") dùng số liệu trạm lân cận có khí hậu tương đồng — kiểm tra lại nếu dự án ở các tỉnh này.')}</p>
         <div class="overflow-x-auto max-h-96 overflow-y-auto"><table class="zebra w-full text-xs">
@@ -1444,26 +1444,26 @@
       const globalIdx=this.R().indexOf(r);
       const qKW=r._coil?.qCoilKW||0;
       const status=r._valid?.status||'';
-      const statusDot=status==='red'?'background:#f87171':status==='yellow'?'background:#fbbf24':'background:#34d399';
-      const qStr=qKW>0?`<span style="font-family:monospace;font-size:12px;color:#22d3ee">${qKW.toFixed(1)}</span><span style="font-size:10px;color:#3a5470">kW</span>`:`<span style="font-size:11px;color:#3a5470">—</span>`;
+      const statusDot=status==='red'?'background:var(--c-bad)':status==='yellow'?'background:var(--c-warn)':'background:var(--c-ok)';
+      const qStr=qKW>0?`<span style="font-family:monospace;font-size:13px;color:var(--c-info)">${qKW.toFixed(1)}</span><span style="font-size:13px;color:var(--border-def)">kW</span>`:`<span style="font-size:13px;color:var(--border-def)">—</span>`;
       const area=((r.L||0)*(r.W||0)).toFixed(0);
       const bt=(App.data.BUILDING_TYPES||[]).find(b=>b.id===r.buildingType);
-      const btBadge=bt?`<span style="font-size:9px;color:#607080;background:#091525;border-radius:3px;padding:1px 5px">${bt.name.slice(0,10)}</span>`:'';
+      const btBadge=bt?`<span style="font-size:13px;color:var(--text-low);background:var(--bg-raised);border-radius:3px;padding:1px 5px">${bt.name.slice(0,10)}</span>`:'';
       const expanded=this._getExpandedIds().has(r.id);
       return `
-      <div data-ri="${globalIdx}" style="border-bottom:1px solid #0f1e30">
+      <div data-ri="${globalIdx}" style="border-bottom:1px solid var(--bg-surface)">
         <div class="room-hd" data-open-room="${globalIdx}" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;min-height:44px;user-select:none">
           <span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;${statusDot}"></span>
-          <span style="flex:1;font-size:13px;color:#c2d4e2;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name||App.ui.t('Phòng')}</span>
+          <span style="flex:1;font-size:13px;color:var(--text-hi2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name||App.ui.t('Phòng')}</span>
           ${btBadge}
-          <span style="font-size:11px;color:#3a5470;white-space:nowrap">${area}m²</span>
-          <span style="font-size:11px;color:#4a6680;white-space:nowrap">${r.equipType||'—'}</span>
+          <span style="font-size:13px;color:var(--border-def);white-space:nowrap">${area}m²</span>
+          <span style="font-size:13px;color:var(--text-low);white-space:nowrap">${r.equipType||'—'}</span>
           ${qStr}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2a4060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9 18l6-6-6-6"/></svg>
-          <button data-copy-room="${globalIdx}" title="${App.ui.t('Copy phòng')}" onclick="event.stopPropagation()" style="background:none;border:none;color:#34d399;cursor:pointer;padding:4px;display:flex;align-items:center;flex-shrink:0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--border-dim);flex-shrink:0"><path d="M9 18l6-6-6-6"/></svg>
+          <button data-copy-room="${globalIdx}" title="${App.ui.t('Copy phòng')}" onclick="event.stopPropagation()" style="background:none;border:none;color:var(--c-ok);cursor:pointer;padding:4px;display:flex;align-items:center;flex-shrink:0">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           </button>
-          <button data-del-room="${globalIdx}" title="${App.ui.t('Xóa phòng')}" onclick="event.stopPropagation()" style="background:none;border:none;color:#3a5070;cursor:pointer;padding:4px;display:flex;align-items:center;flex-shrink:0">
+          <button data-del-room="${globalIdx}" title="${App.ui.t('Xóa phòng')}" onclick="event.stopPropagation()" style="background:none;border:none;color:var(--border-def);cursor:pointer;padding:4px;display:flex;align-items:center;flex-shrink:0">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
           </button>
         </div>
@@ -1477,34 +1477,34 @@
         const totalKW=rooms.reduce((s,r)=>s+(r._coil?.qCoilKW||0),0);
         const hasErr=rooms.some(r=>r._valid?.status==='red');
         const hasWarn=rooms.some(r=>r._valid?.status==='yellow');
-        const badge=hasErr?`<span style="color:#f87171;font-size:10px">● ${App.ui.t('LỖI')}</span>`:hasWarn?`<span style="color:#fbbf24;font-size:10px">● ${App.ui.t('CẢNH BÁO')}</span>`:'<span style="color:#34d399;font-size:10px">✓ OK</span>';
+        const badge=hasErr?`<span style="color:var(--c-bad);font-size:13px">● ${App.ui.t('LỖI')}</span>`:hasWarn?`<span style="color:var(--c-warn);font-size:13px">● ${App.ui.t('CẢNH BÁO')}</span>`:'<span style="color:var(--c-ok);font-size:13px">✓ OK</span>';
         const roomRows=rooms.length===0
-          ?`<div style="padding:20px;text-align:center;color:#3a5470;font-size:12px">${App.ui.t('Chưa có phòng nào')} · <button data-add-room-floor="${fl.id}" style="color:#34d399;background:none;border:none;cursor:pointer;font-size:12px;font-weight:600">+ ${App.ui.t('Thêm phòng')}</button></div>`
+          ?`<div style="padding:20px;text-align:center;color:var(--border-def);font-size:13px">${App.ui.t('Chưa có phòng nào')} · <button data-add-room-floor="${fl.id}" style="color:var(--c-ok);background:none;border:none;cursor:pointer;font-size:13px;font-weight:600">+ ${App.ui.t('Thêm phòng')}</button></div>`
           :rooms.map((r,ri)=>this._roomRowHtml(r,ri,fl.id)).join('');
         return `
-        <div class="floor-group" data-floor-id="${fl.id}" style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid #1a3050">
-          <div class="floor-header" style="display:flex;align-items:center;flex-wrap:wrap;row-gap:6px;gap:8px;padding:9px 14px;background:linear-gradient(90deg,#0d2038 0%,#091825 100%);border-bottom:1px solid #1a3050;min-height:44px">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <input data-floor-rename="${fl.id}" value="${fl.name}" style="background:none;border:none;color:#c2d4e2;font-weight:700;font-size:13px;outline:none;min-width:80px;max-width:160px;padding:2px 4px;border-radius:4px;cursor:text" onclick="event.stopPropagation()" title="${App.ui.t('Nhấp để đổi tên tầng')}">
-            <span style="color:#3a5470;font-size:11px">${App.ui.t('{n} phòng',{n:rooms.length})}</span>
-            ${totalKW>0?`<span style="color:#22d3ee;font-size:12px;font-family:monospace;font-weight:600">${totalKW.toFixed(1)} kW</span>`:''}
+        <div class="floor-group" data-floor-id="${fl.id}" style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border-dim)">
+          <div class="floor-header" style="display:flex;align-items:center;flex-wrap:wrap;row-gap:6px;gap:8px;padding:9px 14px;background:linear-gradient(90deg,var(--bg-raised) 0%,var(--bg-input) 100%);border-bottom:1px solid var(--border-dim);min-height:44px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--c-info)"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <input data-floor-rename="${fl.id}" value="${fl.name}" style="background:none;border:none;color:var(--text-hi2);font-weight:700;font-size:13px;outline:none;min-width:80px;max-width:160px;padding:2px 4px;border-radius:4px;cursor:text" onclick="event.stopPropagation()" title="${App.ui.t('Nhấp để đổi tên tầng')}">
+            <span style="color:var(--border-def);font-size:13px">${App.ui.t('{n} phòng',{n:rooms.length})}</span>
+            ${totalKW>0?`<span style="color:var(--c-info);font-size:13px;font-family:monospace;font-weight:600">${totalKW.toFixed(1)} kW</span>`:''}
             ${badge}
             <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
-              <button data-add-room-floor="${fl.id}" style="display:flex;align-items:center;gap:4px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">
+              <button data-add-room-floor="${fl.id}" style="display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--c-ok);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>${App.ui.t('Thêm phòng')}
               </button>
-              <button data-copy-floor="${fl.id}" title="${App.ui.t('Copy toàn bộ tầng')}" style="display:flex;align-items:center;gap:4px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);color:#38bdf8;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">
+              <button data-copy-floor="${fl.id}" title="${App.ui.t('Copy toàn bộ tầng')}" style="display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--c-info) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-info) 20%,transparent);color:var(--c-info);border-radius:6px;padding:5px 8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>${App.ui.t('Copy tầng')}
               </button>
-              ${floors.length>1?`<button data-del-floor="${fl.id}" title="${App.ui.t('Xóa tầng (các phòng sẽ chuyển về tầng còn lại)')}" style="background:none;border:1px solid #1e3050;border-radius:5px;color:#3a5470;cursor:pointer;padding:5px;display:flex;align-items:center">
+              ${floors.length>1?`<button data-del-floor="${fl.id}" title="${App.ui.t('Xóa tầng (các phòng sẽ chuyển về tầng còn lại)')}" style="background:none;border:1px solid var(--border-dim);border-radius:5px;color:var(--border-def);cursor:pointer;padding:5px;display:flex;align-items:center">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
               </button>`:''}
             </div>
           </div>
-          <div class="floor-rooms" style="background:#0a1626">${roomRows}</div>
+          <div class="floor-rooms" style="background:var(--bg-raised)">${roomRows}</div>
         </div>`;
       }).join('')+`
-      <button id="btn-add-floor" style="display:flex;align-items:center;gap:6px;background:rgba(56,189,248,.06);border:1px dashed #1a3a55;color:#38bdf8;border-radius:8px;padding:9px 16px;font-size:12px;font-weight:600;width:100%;justify-content:center;cursor:pointer;margin-top:4px">
+      <button id="btn-add-floor" style="display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--c-info) 6%,transparent);border:1px dashed var(--border-dim);color:var(--c-info);border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;width:100%;justify-content:center;cursor:pointer;margin-top:4px">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         ${App.ui.t('Thêm tầng mới')}
       </button>`;
@@ -1542,7 +1542,7 @@
               <option value="">── ${App.ui.t('Chọn tỉnh/thành để tự điền T, RH')} ──</option>
               ${(App.data.climateSample||[]).map(c=>`<option value="${c.province}" ${cl.provinceId===c.province?'selected':''}>${c.province} (tv=${c.tv}°C / RH=${c.rh}%)</option>`).join('')}
             </select>
-            ${cl.provinceId?`<p style="font-size:10px;color:#f59e0b;margin-top:3px">${App.ui.t('Số liệu khí hậu theo QCVN 02:2022/BXD.')}</p>`:''}
+            ${cl.provinceId?`<p style="font-size:13px;color:var(--c-warn);margin-top:3px">${App.ui.t('Số liệu khí hậu theo QCVN 02:2022/BXD.')}</p>`:''}
           </div>
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div><label>${App.ui.t('T ngoài (°C)')}</label>${this.cfInp('tOut',cl.tOut,'35')}</div>
@@ -1561,11 +1561,11 @@
         <!-- Floors + Rooms (phân cấp Tầng → Phòng) -->
         <div id="hl-floors-wrapper">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-            <h3 style="font-size:13px;font-weight:600;color:#c2d4e2;display:flex;align-items:center;gap:8px">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+            <h3 style="font-size:13px;font-weight:600;color:var(--text-hi2);display:flex;align-items:center;gap:8px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--c-ok)"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
               ${App.ui.t('Dự án')} · ${App.ui.t('{n} tầng',{n:(App.state.floors||[]).length})} · ${App.ui.t('{n} phòng',{n:this.R().length})}
             </h3>
-            <button id="hl-recalc-btn-main" style="display:flex;align-items:center;gap:5px;background:#059669;color:white;border:none;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer">
+            <button id="hl-recalc-btn-main" style="display:flex;align-items:center;gap:5px;background:var(--accent-bg);color:white;border:none;border-radius:7px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>${App.ui.t('Tính tải tất cả')}
             </button>
           </div>
@@ -1887,7 +1887,7 @@
                         <label class="text-[10px] text-slate-500 flex-shrink-0">${App.ui.t('Số lượng')}</label>
                         <input data-drow="qty" type="number" value="${d.qty||1}" class="bg-base-900 border border-slate-700 rounded px-1.5 py-1 text-xs w-16 font-mono-data flex-shrink-0">
                         <span class="text-[10px] text-slate-500">${App.ui.t('bộ')}</span>
-                        <button data-del-door="${di}" class="ml-auto flex-shrink-0" style="background:none;border:none;color:#f87171;cursor:pointer;padding:4px" title="${App.ui.t('Xóa cửa này')}">
+                        <button data-del-door="${di}" class="ml-auto flex-shrink-0" style="background:none;border:none;color:var(--c-bad);cursor:pointer;padding:4px" title="${App.ui.t('Xóa cửa này')}">
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                         </button>
                       </div>
@@ -1954,11 +1954,11 @@
                 </div>
                 <!-- D2b. Kính & bức xạ mặt trời — Layout gọn 2 hàng -->
                 <details class="bg-amber-950/10 border border-amber-900/20 rounded-lg" ${(r.aGlass||0)>0?'open':''}>
-                  <summary style="padding:8px 12px;font-size:11px;font-weight:600;color:#fbbf24;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none">
+                  <summary style="padding:8px 12px;font-size:13px;font-weight:600;color:var(--c-warn);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                     ${App.ui.t('Kính & Bức xạ mặt trời')}
-                    <span style="font-size:10px;font-weight:400;color:#4a6680;margin-left:4px">ASHRAE 2001 Ch.29 — CLTD method</span>
-                    ${(r.aGlass||0)>0?`<span id="glass-preview-${i}" style="margin-left:auto;font-family:monospace;font-size:10px;color:#fbbf24">S=${r.aGlass}m² · SHGC=${r.shgc||0.6}</span>`:`<span id="glass-preview-${i}" style="margin-left:auto;font-size:10px;color:#3a5470">(${App.ui.t('nhấp để mở')})</span>`}
+                    <span style="font-size:13px;font-weight:400;color:var(--text-low);margin-left:4px">ASHRAE 2001 Ch.29 — CLTD method</span>
+                    ${(r.aGlass||0)>0?`<span id="glass-preview-${i}" style="margin-left:auto;font-family:monospace;font-size:13px;color:var(--c-warn)">S=${r.aGlass}m² · SHGC=${r.shgc||0.6}</span>`:`<span id="glass-preview-${i}" style="margin-left:auto;font-size:13px;color:var(--border-def)">(${App.ui.t('nhấp để mở')})</span>`}
                   </summary>
                   <div style="padding:10px 12px 12px">
                     <!-- Hàng 1: Diện tích + loại kính + SHGC/U -->
@@ -1975,7 +1975,7 @@
                         </select>
                       </div>
                       <div>
-                        <label>SHGC <span style="font-size:9px;color:#4a6680">(${App.ui.t('Solar Heat Gain Coef')})</span></label>
+                        <label>SHGC <span style="font-size:13px;color:var(--text-low)">(${App.ui.t('Solar Heat Gain Coef')})</span></label>
                         ${this.rfInp('shgc',r.shgc||0.6,'0.60')}
                       </div>
                     </div>
@@ -1994,7 +1994,7 @@
                         ${this.rfSel('clf',[{v:0.7,n:App.ui.t('Đỉnh trưa (0.7)')},{v:0.55,n:App.ui.t('TB ngày (0.55)')},{v:0.5,n:App.ui.t('Sáng/chiều (0.5)')}],r.clf||0.7)}
                       </div>
                     </div>
-                    ${r._ev?.Q_solar>0?`<p style="font-size:10px;font-family:monospace;color:#fbbf24;margin-top:6px">Q_bức_xạ = ${(r._ev.Q_solar/1000).toFixed(3)} kW</p>`:''}
+                    ${r._ev?.Q_solar>0?`<p style="font-size:13px;font-family:monospace;color:var(--c-warn);margin-top:6px">Q_bức_xạ = ${(r._ev.Q_solar/1000).toFixed(3)} kW</p>`:''}
                   </div>
                 </details>
                 <!-- D2c. Người & thiết bị -->
@@ -2107,7 +2107,7 @@
                       <div style="width:70px"><label class="text-[9px] text-slate-500">${App.ui.t('SL')}</label>
                         <input data-leq="qty" type="number" step="1" min="1" value="${eq.qty||1}"
                           class="bg-base-900 border border-slate-700 rounded px-1.5 py-1.5 text-[11px] font-mono-data w-full text-right"></div>
-                      <button data-leq-del="${ei}" class="mt-3 flex-shrink-0" style="background:none;border:none;color:#f87171;cursor:pointer;padding:4px" title="${App.ui.t('Xóa thiết bị này')}">
+                      <button data-leq-del="${ei}" class="mt-3 flex-shrink-0" style="background:none;border:none;color:var(--c-bad);cursor:pointer;padding:4px" title="${App.ui.t('Xóa thiết bị này')}">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                       </button>
                     </div>
@@ -2180,45 +2180,45 @@
                     </div>
                     <!-- Bảng thiết bị -->
                     <div class="overflow-x-auto" style="-webkit-overflow-scrolling:touch">
-                      <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:600px">
-                        <thead><tr style="background:#071325">
-                          <th style="padding:6px 8px;text-align:left;color:#8eaac2;border-bottom:1px solid #1e3450">${App.ui.t('Tên thiết bị')}</th>
-                          <th style="padding:6px 8px;color:#8eaac2;border-bottom:1px solid #1e3450">${App.ui.t('Loại')}</th>
-                          <th style="padding:6px 8px;color:#8eaac2;border-bottom:1px solid #1e3450">${App.ui.t('P định mức (kW)')}</th>
-                          <th style="padding:6px 8px;color:#8eaac2;border-bottom:1px solid #1e3450">${App.ui.t('Số lượng')}</th>
-                          <th style="padding:6px 8px;color:#8eaac2;border-bottom:1px solid #1e3450">${App.ui.t('H/s tải (0-1)')}</th>
-                          <th style="padding:6px 8px;color:#fbbf24;border-bottom:1px solid #1e3450">${App.ui.t('Q tản (kW)')}</th>
-                          <th style="width:28px;border-bottom:1px solid #1e3450"></th>
+                      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:600px">
+                        <thead><tr style="background:var(--bg-input)">
+                          <th style="padding:6px 8px;text-align:left;color:var(--text-mid);border-bottom:1px solid var(--border-dim)">${App.ui.t('Tên thiết bị')}</th>
+                          <th style="padding:6px 8px;color:var(--text-mid);border-bottom:1px solid var(--border-dim)">${App.ui.t('Loại')}</th>
+                          <th style="padding:6px 8px;color:var(--text-mid);border-bottom:1px solid var(--border-dim)">${App.ui.t('P định mức (kW)')}</th>
+                          <th style="padding:6px 8px;color:var(--text-mid);border-bottom:1px solid var(--border-dim)">${App.ui.t('Số lượng')}</th>
+                          <th style="padding:6px 8px;color:var(--text-mid);border-bottom:1px solid var(--border-dim)">${App.ui.t('H/s tải (0-1)')}</th>
+                          <th style="padding:6px 8px;color:var(--c-warn);border-bottom:1px solid var(--border-dim)">${App.ui.t('Q tản (kW)')}</th>
+                          <th style="width:28px;border-bottom:1px solid var(--border-dim)"></th>
                         </tr></thead>
                         <tbody id="elec-rows-${i}">
                           ${(r.elecDeviceRows||[]).map((d,di)=>{
                             const preset=(App.data.ELEC_DEVICE_CATALOG||[]).find(p=>p.id===d.typeId)||{};
                             const heatFactor=preset.heatFactor||d.heatFactor||0.03;
                             const qLoss=((d.ratedKW||0)*(d.qty||1)*(d.loadFactor||0.8)*heatFactor);
-                            return `<tr data-edi="${di}" style="border-bottom:1px solid rgba(26,48,80,.4)">
+                            return `<tr data-edi="${di}" style="border-bottom:1px solid color-mix(in srgb,var(--border-dim) 40%,transparent)">
                               <td style="padding:5px 6px">
-                                <input data-elec="name" data-ri="${i}" data-di="${di}" value="${d.name||''}" placeholder="${App.ui.t('Tên thiết bị')}" style="width:100%;font-size:11px">
+                                <input data-elec="name" data-ri="${i}" data-di="${di}" value="${d.name||''}" placeholder="${App.ui.t('Tên thiết bị')}" style="width:100%;font-size:13px">
                               </td>
                               <td style="padding:5px 6px">
-                                <select data-elec="typeId" data-ri="${i}" data-di="${di}" style="width:120px;font-size:11px">
+                                <select data-elec="typeId" data-ri="${i}" data-di="${di}" style="width:120px;font-size:13px">
                                   <option value="">-- ${App.ui.t('Tự nhập')} --</option>
                                   ${(App.data.ELEC_DEVICE_CATALOG||[]).map(p=>`<option value="${p.id}" ${d.typeId===p.id?'selected':''}>${p.name}</option>`).join('')}
                                 </select>
                               </td>
                               <td style="padding:5px 6px">
-                                <input data-elec="ratedKW" data-ri="${i}" data-di="${di}" type="number" step="0.1" value="${d.ratedKW||''}" placeholder="${preset.ratedKWDefault||1}" style="width:70px;font-size:11px">
+                                <input data-elec="ratedKW" data-ri="${i}" data-di="${di}" type="number" step="0.1" value="${d.ratedKW||''}" placeholder="${preset.ratedKWDefault||1}" style="width:70px;font-size:13px">
                               </td>
                               <td style="padding:5px 6px">
-                                <input data-elec="qty" data-ri="${i}" data-di="${di}" type="number" step="1" min="1" value="${d.qty||1}" style="width:50px;font-size:11px">
+                                <input data-elec="qty" data-ri="${i}" data-di="${di}" type="number" step="1" min="1" value="${d.qty||1}" style="width:50px;font-size:13px">
                               </td>
                               <td style="padding:5px 6px">
-                                <input data-elec="loadFactor" data-ri="${i}" data-di="${di}" type="number" step="0.05" min="0" max="1" value="${d.loadFactor!=null?d.loadFactor:0.8}" style="width:55px;font-size:11px">
+                                <input data-elec="loadFactor" data-ri="${i}" data-di="${di}" type="number" step="0.05" min="0" max="1" value="${d.loadFactor!=null?d.loadFactor:0.8}" style="width:55px;font-size:13px">
                               </td>
-                              <td style="padding:5px 6px;font-family:monospace;color:${qLoss>0?'#fbbf24':'#4a6680'};font-weight:700">
+                              <td style="padding:5px 6px;font-family:monospace;color:${qLoss>0?'var(--c-warn)':'var(--text-low)'};font-weight:700">
                                 ${qLoss.toFixed(3)} kW
                               </td>
                               <td style="padding:4px">
-                                <button data-del-elec="${di}" data-ri="${i}" style="background:none;border:none;color:#3a5070;cursor:pointer;padding:3px">
+                                <button data-del-elec="${di}" data-ri="${i}" style="background:none;border:none;color:var(--border-def);cursor:pointer;padding:3px">
                                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
                                 </button>
                               </td>
@@ -2229,19 +2229,19 @@
                     </div>
                     <!-- Footer: Thêm thiết bị + Tổng -->
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:6px">
-                      <button data-add-elec="${i}" style="display:flex;align-items:center;gap:5px;background:rgba(251,146,60,.12);border:1px solid rgba(251,146,60,.25);color:#fb923c;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer">
+                      <button data-add-elec="${i}" style="display:flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--c-orange) 12%,transparent);border:1px solid color-mix(in srgb,var(--c-orange) 25%,transparent);color:var(--c-orange);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         ${App.ui.t('Thêm thiết bị')}
                       </button>
-                      <div style="font-family:monospace;font-size:12px;font-weight:700;color:#fbbf24;text-align:right">
+                      <div style="font-family:monospace;font-size:13px;font-weight:700;color:var(--c-warn);text-align:right">
                         Q_điện_nội_bộ =
-                        <span style="font-size:14px;color:#fb923c">
+                        <span style="font-size:14px;color:var(--c-orange)">
                           ${(r.elecDeviceRows||[]).reduce((s,d)=>{
                             const p=(App.data.ELEC_DEVICE_CATALOG||[]).find(x=>x.id===d.typeId)||{};
                             return s+((d.ratedKW||0)*(d.qty||1)*(d.loadFactor!=null?d.loadFactor:0.8)*(p.heatFactor||d.heatFactor||0.03));
                           },0).toFixed(3)}
                         </span> kW
-                        <span style="font-size:10px;color:#4a6680;font-weight:400;margin-left:4px">(${App.ui.t('thêm vào Q_room')})</span>
+                        <span style="font-size:13px;color:var(--text-low);font-weight:400;margin-left:4px">(${App.ui.t('thêm vào Q_room')})</span>
                       </div>
                     </div>
                   </div>`;
@@ -2766,7 +2766,7 @@
           } else { body.innerHTML=rawHtml; }
         }
       }catch(e){
-        body.innerHTML='<p style="padding:16px;color:#f87171">'+App.ui.t('Lỗi render form:')+' '+e.message+'</p>';
+        body.innerHTML='<p style="padding:16px;color:var(--c-bad)">'+App.ui.t('Lỗi render form:')+' '+e.message+'</p>';
         console.warn('[Drawer render]',e);
       }
       App.state.hlRooms=saved;
@@ -2951,7 +2951,7 @@
       if(!kpi||!r._coil) return;
       kpi.style.display='block';
       const status=r._valid?.status||'ok';
-      const sc={red:'color:#f87171',yellow:'color:#fbbf24',pass:'color:#34d399',ok:'color:#34d399'};
+      const sc={red:'color:var(--c-bad)',yellow:'color:var(--c-warn)',pass:'color:var(--c-ok)',ok:'color:var(--c-ok)'};
       document.getElementById('rd-kpi-coil').textContent=(r._coil?.qCoilKW?.toFixed(2)||'—')+' kW';
       document.getElementById('rd-kpi-supply').textContent=(r._af?.L_supply?.toFixed(0)||r._airflow?.Q_supply?.toFixed(0)||'—')+' m³/h';
       document.getElementById('rd-kpi-fresh').textContent=(r._af?.L_fresh?.toFixed(0)||r._airflow?.Q_fresh?.toFixed(0)||'—')+' m³/h';
@@ -3801,10 +3801,10 @@
       if(gEl){
         if((r.aGlass||0)>0){
           gEl.textContent=`S=${r.aGlass}m² · SHGC=${r.shgc||0.6}`;
-          gEl.style.color='#fbbf24'; gEl.style.fontFamily='monospace';
+          gEl.style.color='var(--c-warn)'; gEl.style.fontFamily='monospace';
         } else {
           gEl.textContent='('+App.ui.t('nhấp để mở')+')';
-          gEl.style.color='#3a5470'; gEl.style.fontFamily='';
+          gEl.style.color='var(--border-def)'; gEl.style.fontFamily='';
         }
       }
     },
@@ -4615,7 +4615,7 @@
           <p class="text-[11px] text-slate-500 mb-2">${App.ui.t('faq_intro')}</p>
           <div class="relative">
             <input id="faq-search" type="text" placeholder="${App.ui.t('faq_search_placeholder')}" class="w-full bg-base-900 border border-slate-700 rounded-lg pl-8 pr-2.5 py-1.5 text-xs">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#4a6680"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text-low)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </div>
           <div id="faq-list">${catsHtml}</div>
           <div id="faq-empty" class="hidden text-center text-xs text-slate-500 py-6">${App.ui.t('faq_no_match')}</div>
@@ -4693,8 +4693,8 @@
       root.innerHTML=`<div class="space-y-4 p-1">
         <!-- Project Info Card -->
         <div style="background:var(--bg-surface);border:1px solid var(--border-dim);border-radius:12px;padding:16px">
-          <div style="font-size:13px;font-weight:700;color:#c2d4e2;margin-bottom:12px;display:flex;align-items:center;gap:8px">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
+          <div style="font-size:13px;font-weight:700;color:var(--text-hi2);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--c-ok)"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
             ${t('Thông tin dự án')}
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -4723,56 +4723,56 @@
               <input id="proj-code" type="text" value="${inp.projectCode||''}" placeholder="PRJ-2024-001" style="width:100%">
             </div>
           </div>
-          <button id="proj-save-btn" style="margin-top:12px;width:100%;background:#059669;color:white;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer">💾 ${t('Lưu thông tin dự án')}</button>
+          <button id="proj-save-btn" style="margin-top:12px;width:100%;background:var(--accent-bg);color:white;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer">💾 ${t('Lưu thông tin dự án')}</button>
         </div>
 
         <!-- Summary KPI -->
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
           ${[
-            {label:t('Số tầng'), val:floors.length, color:'#38bdf8', unit:t('tầng')},
-            {label:t('Số phòng'), val:rooms.length, color:'#34d399', unit:t('phòng')},
-            {label:t('Đã tính'), val:calcRooms.length+'/'+rooms.length, color:'#a78bfa', unit:t('phòng')},
-            {label:t('Q_coil tổng'), val:totalKW.toFixed(1), color:'#fb923c', unit:'kW'},
-            {label:t('Lỗi / Cảnh báo'), val:(errRooms.length?'⛔'+errRooms.length+' ':'')+( warnRooms.length?'⚠'+warnRooms.length:'✓'), color:errRooms.length?'#f87171':warnRooms.length?'#fbbf24':'#34d399', unit:''},
-            {label:t('Trung bình / phòng'), val:calcRooms.length?(totalKW/calcRooms.length).toFixed(1):'—', color:'#22d3ee', unit:t('kW/phòng')},
+            {label:t('Số tầng'), val:floors.length, color:'var(--c-info)', unit:t('tầng')},
+            {label:t('Số phòng'), val:rooms.length, color:'var(--c-ok)', unit:t('phòng')},
+            {label:t('Đã tính'), val:calcRooms.length+'/'+rooms.length, color:'var(--c-violet)', unit:t('phòng')},
+            {label:t('Q_coil tổng'), val:totalKW.toFixed(1), color:'var(--c-orange)', unit:'kW'},
+            {label:t('Lỗi / Cảnh báo'), val:(errRooms.length?'⛔'+errRooms.length+' ':'')+( warnRooms.length?'⚠'+warnRooms.length:'✓'), color:errRooms.length?'var(--c-bad)':warnRooms.length?'var(--c-warn)':'var(--c-ok)', unit:''},
+            {label:t('Trung bình / phòng'), val:calcRooms.length?(totalKW/calcRooms.length).toFixed(1):'—', color:'var(--c-info)', unit:t('kW/phòng')},
           ].map(k=>`
             <div style="background:var(--bg-raised);border:1px solid var(--border-dim);border-radius:10px;padding:12px">
-              <div style="font-size:10px;color:var(--text-low);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">${k.label}</div>
+              <div style="font-size:13px;color:var(--text-low);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">${k.label}</div>
               <div style="font-size:20px;font-weight:700;color:${k.color};font-family:monospace">${k.val}</div>
-              ${k.unit?`<div style="font-size:10px;color:var(--text-low)">${k.unit}</div>`:''}
+              ${k.unit?`<div style="font-size:13px;color:var(--text-low)">${k.unit}</div>`:''}
             </div>`).join('')}
         </div>
 
         <!-- Per-floor summary -->
         <div style="background:var(--bg-surface);border:1px solid var(--border-dim);border-radius:12px;overflow:hidden">
-          <div style="padding:12px 16px;background:linear-gradient(90deg,#0d2038,#091825);border-bottom:1px solid var(--border-dim);font-size:12px;font-weight:600;color:#c2d4e2">
+          <div style="padding:12px 16px;background:linear-gradient(90deg,var(--bg-raised),var(--bg-input));border-bottom:1px solid var(--border-dim);font-size:13px;font-weight:600;color:var(--text-hi2)">
             ${t('Tổng hợp theo tầng')}
           </div>
-          <table style="width:100%;border-collapse:collapse;font-size:12px">
-            <thead><tr style="background:#071325">
-              <th style="padding:8px 12px;text-align:left;color:var(--text-mid);font-size:10px;text-transform:uppercase">${t('Tầng')}</th>
-              <th style="padding:8px;color:var(--text-mid);font-size:10px;text-transform:uppercase;text-align:center">${t('rooms_count_col')}</th>
-              <th style="padding:8px;color:var(--text-mid);font-size:10px;text-transform:uppercase;text-align:right">${t('Q tổng')}</th>
-              <th style="padding:8px;color:var(--text-mid);font-size:10px;text-transform:uppercase;text-align:right">${t('TB/phòng')}</th>
-              <th style="padding:8px;color:var(--text-mid);font-size:10px;text-transform:uppercase;text-align:center">${t('Trạng thái')}</th>
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:var(--bg-input)">
+              <th style="padding:8px 12px;text-align:left;color:var(--text-mid);font-size:13px;text-transform:uppercase">${t('Tầng')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px;text-transform:uppercase;text-align:center">${t('rooms_count_col')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px;text-transform:uppercase;text-align:right">${t('Q tổng')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px;text-transform:uppercase;text-align:right">${t('TB/phòng')}</th>
+              <th style="padding:8px;color:var(--text-mid);font-size:13px;text-transform:uppercase;text-align:center">${t('Trạng thái')}</th>
             </tr></thead>
             <tbody>
               ${floorStats.map((fs,idx)=>{
                 const hasErr=fs.fRooms.some(r=>r._valid?.status==='red');
                 const hasWarn=fs.fRooms.some(r=>r._valid?.status==='yellow');
-                const st=hasErr?`<span style="color:#f87171">⛔ ${t('Lỗi')}</span>`:hasWarn?`<span style="color:#fbbf24">⚠ ${t('Cảnh báo')}</span>`:fs.fCalc>0?'<span style="color:#34d399">✓ OK</span>':'<span style="color:#3a5470">—</span>';
-                return `<tr style="${idx%2?'background:rgba(7,19,37,.7)':''}">
-                  <td style="padding:9px 12px;color:#c2d4e2;font-weight:500">${fs.fl.name}</td>
+                const st=hasErr?`<span style="color:var(--c-bad)">⛔ ${t('Lỗi')}</span>`:hasWarn?`<span style="color:var(--c-warn)">⚠ ${t('Cảnh báo')}</span>`:fs.fCalc>0?'<span style="color:var(--c-ok)">✓ OK</span>':'<span style="color:var(--border-def)">—</span>';
+                return `<tr style="${idx%2?'background:color-mix(in srgb,var(--bg-input) 70%,transparent)':''}">
+                  <td style="padding:9px 12px;color:var(--text-hi2);font-weight:500">${fs.fl.name}</td>
                   <td style="padding:9px 8px;text-align:center;color:var(--text-mid)">${fs.fRooms.length}</td>
-                  <td style="padding:9px 8px;text-align:right;font-family:monospace;color:#22d3ee">${fs.fKW>0?fs.fKW.toFixed(1)+' kW':'—'}</td>
+                  <td style="padding:9px 8px;text-align:right;font-family:monospace;color:var(--c-info)">${fs.fKW>0?fs.fKW.toFixed(1)+' kW':'—'}</td>
                   <td style="padding:9px 8px;text-align:right;font-family:monospace;color:var(--text-mid)">${fs.fCalc>0&&fs.fKW>0?(fs.fKW/fs.fCalc).toFixed(1)+' kW':'—'}</td>
-                  <td style="padding:9px 8px;text-align:center;font-size:11px">${st}</td>
+                  <td style="padding:9px 8px;text-align:center;font-size:13px">${st}</td>
                 </tr>`;
               }).join('')}
-              ${floorStats.length>1?`<tr style="background:rgba(16,185,129,.06);border-top:1px solid rgba(16,185,129,.2)">
-                <td style="padding:9px 12px;color:#34d399;font-weight:700">${t('TỔNG CỘNG')}</td>
-                <td style="padding:9px 8px;text-align:center;color:#34d399;font-weight:700">${rooms.length}</td>
-                <td style="padding:9px 8px;text-align:right;font-family:monospace;color:#34d399;font-weight:700">${totalKW.toFixed(1)} kW</td>
+              ${floorStats.length>1?`<tr style="background:color-mix(in srgb,var(--accent) 6%,transparent);border-top:1px solid color-mix(in srgb,var(--accent) 20%,transparent)">
+                <td style="padding:9px 12px;color:var(--c-ok);font-weight:700">${t('TỔNG CỘNG')}</td>
+                <td style="padding:9px 8px;text-align:center;color:var(--c-ok);font-weight:700">${rooms.length}</td>
+                <td style="padding:9px 8px;text-align:right;font-family:monospace;color:var(--c-ok);font-weight:700">${totalKW.toFixed(1)} kW</td>
                 <td style="padding:9px 8px;text-align:right;font-family:monospace;color:var(--text-mid)">${calcRooms.length?( totalKW/calcRooms.length).toFixed(1)+' kW':'—'}</td>
                 <td></td>
               </tr>`:''}
@@ -4782,13 +4782,13 @@
 
         <!-- Quick actions -->
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button onclick_safe="heatload_recalc" style="flex:1;min-width:120px;background:#059669;border:none;color:white;border-radius:8px;padding:10px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+          <button onclick_safe="heatload_recalc" style="flex:1;min-width:120px;background:var(--accent-bg);border:none;color:white;border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>${t('Tính tất cả phòng')}
           </button>
-          <button onclick_safe="switch_heatload" style="flex:1;min-width:120px;background:rgba(56,189,248,.1);border:1px solid #234168;color:#38bdf8;border-radius:8px;padding:10px;font-size:12px;font-weight:600;cursor:pointer">
+          <button onclick_safe="switch_heatload" style="flex:1;min-width:120px;background:color-mix(in srgb,var(--c-info) 10%,transparent);border:1px solid var(--border-def);color:var(--c-info);border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer">
             🏢 ${t('Tab Phụ Tải')}
           </button>
-          <button onclick_safe="switch_report" style="flex:1;min-width:120px;background:rgba(251,146,60,.1);border:1px solid #234168;color:#fb923c;border-radius:8px;padding:10px;font-size:12px;font-weight:600;cursor:pointer">
+          <button onclick_safe="switch_report" style="flex:1;min-width:120px;background:color-mix(in srgb,var(--c-orange) 10%,transparent);border:1px solid var(--border-def);color:var(--c-orange);border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer">
             📄 ${t('Xuất Báo Cáo')}
           </button>
         </div>
@@ -4830,20 +4830,20 @@
           <!-- Scope selector + buttons -->
           <div class="flex flex-wrap gap-2 items-center">
             <div>
-              <label style="font-size:11px;color:#4a6680;display:block;margin-bottom:3px">${App.ui.t('Phạm vi xuất báo cáo')}</label>
-              <select id="export-scope" style="background:#07111e;border:1.5px solid #234168;border-radius:8px;color:#c2d4e2;padding:7px 12px;font-size:12px;min-height:38px;min-width:200px">
+              <label style="font-size:13px;color:var(--text-low);display:block;margin-bottom:3px">${App.ui.t('Phạm vi xuất báo cáo')}</label>
+              <select id="export-scope" style="background:var(--bg-input);border:1.5px solid var(--border-def);border-radius:8px;color:var(--text-hi2);padding:7px 12px;font-size:13px;min-height:38px;min-width:200px">
                 <option value="all">📋 ${App.ui.t('Toàn bộ dự án')} (${App.ui.t('{n} phòng',{n:rooms.length})})</option>
                 ${floors.map(f=>{const n=rooms.filter(r=>r.floorId===f.id||(f.id==='fl1'&&!r.floorId)).length;return `<option value="floor:${f.id}">🏢 ${f.name} (${App.ui.t('{n} phòng',{n})})</option>`;}).join('')}
                 ${rooms.map(r=>`<option value="room:${r.id}">📌 ${r.name||App.ui.t('Phòng')}</option>`).join('')}
               </select>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
-              <label style="font-size:11px;color:#4a6680">${App.ui.t('Định dạng')}</label>
+              <label style="font-size:13px;color:var(--text-low)">${App.ui.t('Định dạng')}</label>
               <div style="display:flex;gap:6px">
-                <button id="btn-export-pdf" style="display:flex;align-items:center;gap:6px;background:#b91c1c;border:none;color:white;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
+                <button id="btn-export-pdf" style="display:flex;align-items:center;gap:6px;background:var(--c-bad-bg);border:none;color:white;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>${App.ui.t('Xuất PDF')}
                 </button>
-                <button id="btn-export-xlsx" style="display:flex;align-items:center;gap:6px;background:#047857;border:none;color:white;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
+                <button id="btn-export-xlsx" style="display:flex;align-items:center;gap:6px;background:var(--accent-bg-h);border:none;color:white;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>${App.ui.t('Xuất Excel')}
                 </button>
               </div>
@@ -4851,13 +4851,13 @@
           </div>
           <!-- Flags summary -->
           ${rooms.some(r=>r._flags&&r._flags.length>0)?`
-          <div style="background:#0d1e10;border:1px solid #1a4020;border-radius:8px;padding:12px;font-size:11px">
-            <div style="color:#4ade80;font-weight:600;margin-bottom:6px">⚠ ${App.ui.t('Thông số cần kiểm tra (* Flags)')}</div>
+          <div style="background:color-mix(in srgb,var(--c-ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-ok) 40%,transparent);border-radius:8px;padding:12px;font-size:13px">
+            <div style="color:var(--c-ok);font-weight:600;margin-bottom:6px">⚠ ${App.ui.t('Thông số cần kiểm tra (* Flags)')}</div>
             ${rooms.filter(r=>r._flags&&r._flags.length>0).map(r=>
               r._flags.map(f=>`<div style="display:flex;gap:8px;margin-bottom:3px">
-                <span style="color:${f.severity==='error'||f.level==='red'?'#f87171':'#fbbf24'};min-width:60px;font-weight:600">${f.severity==='error'||f.level==='red'?'⛔ '+App.ui.t('LỖI'):'⚠ '+App.ui.t('CẢNH')}</span>
-                <span style="color:#8095ab">[${r.name||'?'}]</span>
-                <span style="color:#8eaac2">${f.msg||f.code||''}</span>
+                <span style="color:${f.severity==='error'||f.level==='red'?'var(--c-bad)':'var(--c-warn)'};min-width:60px;font-weight:600">${f.severity==='error'||f.level==='red'?'⛔ '+App.ui.t('LỖI'):'⚠ '+App.ui.t('CẢNH')}</span>
+                <span style="color:var(--text-mid)">[${r.name||'?'}]</span>
+                <span style="color:var(--text-mid)">${f.msg||f.code||''}</span>
               </div>`).join('')
             ).join('')}
           </div>`:''}
