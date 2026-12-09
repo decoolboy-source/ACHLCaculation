@@ -56,15 +56,16 @@
     },
 
     TABS: [
-      {id:'project',  icon:'building-2',  key:'tab_project'},
-      {id:'heatload', icon:'thermometer', key:'tab_heatload'},
-      {id:'calc', icon:'ruler', key:'tab_calc'},
-      {id:'admin', icon:'database', key:'tab_admin'},
-      {id:'settings', icon:'settings', key:'tab_settings'},
-      {id:'ai', icon:'bot', key:'tab_ai'},
-      {id:'guide', icon:'book-open', key:'tab_guide'},
-      {id:'about', icon:'info', key:'tab_about'},
-      {id:'report', icon:'file-down', key:'tab_report'}
+      // Tab chính (≤ 5, CHUAN_UI_UX 2.7); menu:true = mục nằm trong menu ⋯ thay vì thanh tab
+      {id:'project',  icon:'folder-kanban',  key:'tab_project'},
+      {id:'heatload', icon:'thermometer',    key:'tab_heatload'},
+      {id:'calc',     icon:'calculator',     key:'tab_calc'},
+      {id:'admin',    icon:'database',       key:'tab_admin'},
+      {id:'report',   icon:'clipboard-list', key:'tab_report'},
+      {id:'settings', icon:'settings',       key:'tab_settings', menu:true},
+      {id:'ai',       icon:'life-buoy',      key:'tab_ai',       menu:true},
+      {id:'guide',    icon:'book-open',      key:'tab_guide',    menu:true},
+      {id:'about',    icon:'info',           key:'tab_about',    menu:true}
     ],
 
     renderNav(){
@@ -79,11 +80,21 @@
         'file-down':'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>',
         wind:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>',
       };
-      const html = this.TABS.map((tb,i)=>`
+      const mainTabs = this.TABS.filter(tb=>!tb.menu);
+      const ico = (n)=> (typeof uiIcon==='function' && uiIcon(n)) || ICONS_SVG[n] || '';
+      const html = mainTabs.map((tb,i)=>`
         <button data-tab="${tb.id}" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm border border-transparent hover:bg-slate-800 text-slate-300 ${App.state.activeTab===tb.id?'tab-active':''}">
-          ${ICONS_SVG[tb.icon]||''}
+          ${ico(tb.icon)}
           <span>${this.t(tb.key)}</span>
         </button>`).join('');
+      // Thanh tab dưới cố định trên điện thoại (thay menu ☰ cũ)
+      const bottom = document.getElementById('bottom-nav');
+      if(bottom) bottom.innerHTML = mainTabs.map(tb=>`<button data-tab="${tb.id}" class="nav-btn achl-bottom-tab ${App.state.activeTab===tb.id?'tab-active':''}">${ico(tb.icon)}<span>${this.t(tb.key)}</span></button>`).join('');
+      // Nhãn các mục trong menu ⋯ theo ngôn ngữ đang chọn
+      document.querySelectorAll('[data-menu-tab]').forEach(el=>{
+        const tb = this.TABS.find(x=>x.id===el.dataset.menuTab), sp = el.querySelector('span');
+        if(tb && sp) sp.textContent = this.t(tb.key);
+      });
       document.getElementById('sidebar').innerHTML = html;
       // FIX: trước đây ghi thẳng vào #mobile-nav.innerHTML — XÓA MẤT phần tiêu đề "📋 Điều
       // hướng" + nút đóng (X) tĩnh có sẵn trong index.html (là con trực tiếp của #mobile-nav),
@@ -98,7 +109,7 @@
       else document.getElementById('mobile-nav').innerHTML = html; // fallback nếu HTML cũ chưa cập nhật
 
       // Bind click listeners cho tất cả nav buttons (sidebar + mobile drawer)
-      document.querySelectorAll('#sidebar .nav-btn, #mobile-nav .nav-btn').forEach(btn=>{
+      document.querySelectorAll('#sidebar .nav-btn, #mobile-nav .nav-btn, #bottom-nav .nav-btn').forEach(btn=>{
         btn.addEventListener('click', ()=>{
           App.ui.showTab(btn.getAttribute('data-tab'));
           document.getElementById('mobile-drawer')?.classList.add('hidden');
@@ -230,7 +241,15 @@
       this.renderAllTabs();
       const drawer=document.getElementById('mobile-drawer');
       const closeDrawer=()=>drawer.classList.add('hidden');
-      document.getElementById('btn-hamburger').addEventListener('click', ()=>drawer.classList.remove('hidden'));
+      document.getElementById('btn-hamburger')?.addEventListener('click', ()=>drawer.classList.remove('hidden'));
+      // Mục trong menu ⋯ (Cài đặt, Hỗ trợ nhanh, Hướng dẫn, Giới thiệu) mở trang như tab rồi đóng menu
+      document.addEventListener('click', e=>{
+        const it = e.target.closest && e.target.closest('[data-menu-tab]');
+        if(!it) return;
+        const m = document.getElementById('uiMenu');
+        if(m && m.hidePopover){ try{ m.hidePopover(); }catch(er){} }
+        App.ui.showTab(it.dataset.menuTab);
+      });
       // Đóng khi click backdrop (click ngoài nav)
       drawer.addEventListener('click', e=>{ if(e.target===drawer) closeDrawer(); });
       // Đóng khi click nút X

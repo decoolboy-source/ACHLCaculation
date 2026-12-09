@@ -164,7 +164,7 @@ Người dùng phản hồi 4 lỗi đã sửa ở các đợt trước vẫn t�
 ## Lưu ý quan trọng khi dùng
 
 - Catalog thiết bị (FCU/AHU) trong app là **dữ liệu tổng hợp tham khảo**, không phải catalog thật của hãng nào — không dùng để lên đơn hàng trực tiếp.
-- Mọi loại phòng/vật liệu tự thêm qua tab Database chưa qua review kỹ thuật — kỹ sư cần tự kiểm tra lại giá trị đã nhập.
+- Mọi loại phòng/vật liệu tự thêm qua tab Cơ sở dữ liệu chưa qua review kỹ thuật — kỹ sư cần tự kiểm tra lại giá trị đã nhập.
 - Kết quả tính toán mang tính tham khảo, kỹ sư chịu trách nhiệm xác nhận trước khi đưa vào hồ sơ thiết kế chính thức.
 
 ## Lịch sử phiên bản

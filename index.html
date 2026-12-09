@@ -507,10 +507,6 @@ textarea::placeholder {
   <!-- Top bar -->
   <header id="app-header" class="sticky top-0 z-30 bg-base-800/90 backdrop-blur border-b border-slate-800 px-3 md:px-5 py-2.5 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2">
-      <button id="btn-hamburger" class="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300" aria-label="Menu điều hướng">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <span class="text-xs font-medium">Menu</span>
-      </button>
       <span class="achl-app-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span>
       <div>
         <div class="font-semibold text-sm md:text-base leading-tight" data-i18n="app_title">Tải lạnh điều hòa phòng sạch, data center</div>
@@ -535,6 +531,11 @@ textarea::placeholder {
       <button type="button" class="ui-menu-item" data-theme-set="auto"><i data-icon="monitor"></i><span data-ui-t="themeAuto">Theo máy</span><i data-icon="check" class="ui-menu-check"></i></button>
       <button type="button" class="ui-menu-item" data-theme-set="light"><i data-icon="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-icon="check" class="ui-menu-check"></i></button>
       <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-icon="moon"></i><span data-ui-t="themeDark">Tối</span><i data-icon="check" class="ui-menu-check"></i></button>
+      <div class="ui-menu-sep"></div>
+      <button type="button" class="ui-menu-item" data-menu-tab="settings"><i data-icon="settings"></i><span>Cài đặt</span></button>
+      <button type="button" class="ui-menu-item" data-menu-tab="ai"><i data-icon="life-buoy"></i><span>Hỗ trợ nhanh</span></button>
+      <button type="button" class="ui-menu-item" data-menu-tab="guide"><i data-icon="book-open"></i><span>Hướng dẫn</span></button>
+      <button type="button" class="ui-menu-item" data-menu-tab="about"><i data-icon="info"></i><span>Giới thiệu</span></button>
       <div class="ui-menu-sep"></div>
       <button type="button" class="ui-menu-item" data-ui-install hidden><i data-icon="download"></i><span data-ui-t="install">Cài đặt app</span></button>
       <a class="ui-menu-item" href="/cong-cu/"><i data-icon="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
@@ -581,7 +582,10 @@ textarea::placeholder {
     </main>
   </div>
 
-  <!-- System status bar (không có bottom nav — dùng hamburger/drawer cho mobile) -->
+  <!-- Thanh tab dưới cố định (điện thoại, CHUAN_UI_UX 2.4) -->
+  <nav id="bottom-nav" class="md:hidden" aria-label="Điều hướng"></nav>
+
+  <!-- System status bar (máy tính) -->
   <div id="status-bar" class="fixed bottom-0 left-0 right-0 z-20 bg-base-800 border-t border-slate-800 px-3 py-1.5 text-[11px] items-center justify-between font-mono-data hidden md:flex">
     <span id="status-text" class="text-slate-400">Ready</span>
     <span id="status-project" class="text-slate-500"></span>

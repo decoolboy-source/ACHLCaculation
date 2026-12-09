@@ -13,13 +13,13 @@ module.exports = function(App, T){
       App.state.lang = 'vi';
       App.ui.renderNav();
       const doc = App.__dom.window.document;
-      assertTrue(doc.getElementById('sidebar').textContent.includes('Tính Toán'), 'Sidebar phải hiện tiếng Việt ban đầu');
+      assertTrue(doc.getElementById('sidebar').textContent.includes('Tính toán'), 'Sidebar phải hiện tiếng Việt ban đầu');
 
       App.state.lang = 'en';
       App.ui.applyI18n(); App.ui.renderNav(); App.ui.renderAllTabs();
-      assertTrue(doc.getElementById('sidebar').textContent.includes('Calc'),
+      assertTrue(doc.getElementById('sidebar').textContent.includes('Calculation'),
         'Sidebar phải đổi sang tiếng Anh ngay sau khi đổi ngôn ngữ — nếu không, bug thiếu renderNav() đã quay lại');
-      assertTrue(!doc.getElementById('sidebar').textContent.includes('Tính Toán'),
+      assertTrue(!doc.getElementById('sidebar').textContent.includes('Tính toán'),
         'Sidebar không được còn sót nhãn tiếng Việt cũ sau khi đổi sang EN');
 
       App.state.lang = 'vi'; // reset cho test khác
