@@ -1556,10 +1556,10 @@
         <!-- Climate -->
         ${App.ui.panelShell('hl-climate','Điều kiện khí hậu thiết kế','cloud',`
           <div style="margin-bottom:12px">
-            <label>${App.ui.t('Tỉnh/TP (T môi trường ống — kiểm tra đọng sương)')}</label>
+            <label>${App.ui.t('Tỉnh/thành phố')}</label>
             <select data-cf="provinceId" style="width:100%">
-              <option value="">── ${App.ui.t('Chọn tỉnh/thành để tự điền T, RH')} ──</option>
-              ${(App.data.climateSample||[]).map(c=>`<option value="${c.province}" ${cl.provinceId===c.province?'selected':''}>${c.province} (tv=${c.tv}°C / RH=${c.rh}%)</option>`).join('')}
+              <option value="">${App.ui.t('Chọn tỉnh/thành')}</option>
+              ${(App.data.climateSample||[]).map(c=>`<option value="${c.province}" ${cl.provinceId===c.province?'selected':''}>${c.province}</option>`).join('')}
             </select>
             ${cl.provinceId?`<p style="font-size:13px;color:var(--c-warn);margin-top:3px">${App.ui.t('Số liệu khí hậu theo QCVN 02:2022/BXD.')}</p>`:''}
           </div>
