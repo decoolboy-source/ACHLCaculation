@@ -89,7 +89,7 @@
         </button>`).join('');
       // Thanh tab dưới cố định trên điện thoại (thay menu ☰ cũ)
       const bottom = document.getElementById('bottom-nav');
-      if(bottom) bottom.innerHTML = mainTabs.map(tb=>`<button data-tab="${tb.id}" class="nav-btn achl-bottom-tab ${App.state.activeTab===tb.id?'tab-active':''}">${ico(tb.icon)}<span>${this.t(tb.key)}</span></button>`).join('');
+      if(bottom) bottom.innerHTML = mainTabs.map(tb=>`<button data-tab="${tb.id}" class="nav-btn achl-bottom-tab ${App.state.activeTab===tb.id?'tab-active':''}" title="${this.t(tb.key)}">${ico(tb.icon)}<span>${this.t(tb.key+'_m')!==tb.key+'_m'?this.t(tb.key+'_m'):this.t(tb.key)}</span></button>`).join('');
       // Nhãn các mục trong menu ⋯ theo ngôn ngữ đang chọn
       document.querySelectorAll('[data-menu-tab]').forEach(el=>{
         const tb = this.TABS.find(x=>x.id===el.dataset.menuTab), sp = el.querySelector('span');
@@ -4742,7 +4742,7 @@
               <input id="proj-code" type="text" value="${inp.projectCode||''}" placeholder="PRJ-2024-001" style="width:100%">
             </div>
           </div>
-          <button id="proj-save-btn" style="margin-top:12px;width:100%;background:var(--accent-bg);color:white;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer">💾 ${t('Lưu thông tin dự án')}</button>
+          <button id="proj-save-btn" style="margin-top:12px;width:100%;background:var(--accent-bg);color:white;border:none;border-radius:8px;padding:10px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px">${(typeof uiIcon==='function'&&uiIcon('save'))||''}${t('Lưu thông tin dự án')}</button>
         </div>
 
         <!-- Summary KPI -->

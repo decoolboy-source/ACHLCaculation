@@ -1244,6 +1244,7 @@ MATERIAL_RATES:{
         search_hint:'Tìm nhanh',
         tab_calc:'Tính toán', tab_admin:'Cơ sở dữ liệu', tab_settings:'Cài đặt', tab_database:'Cơ sở dữ liệu',
         tab_ai:'Hỗ trợ nhanh', tab_about:'Giới thiệu', tab_report:'Báo cáo', tab_guide:'Hướng dẫn', tab_project:'Dự án', tab_heatload:'Phụ tải nhiệt',
+        tab_heatload_m:'Phụ tải', tab_admin_m:'Dữ liệu', // nhãn ngắn cho thanh dưới điện thoại (5 tab)
         project_info:'Thông tin dự án',
         import_from_hl:'Import lưu lượng từ Tab Phụ Tải Nhiệt',
         customer:'Khách hàng', project_name:'Tên dự án',
@@ -1298,6 +1299,7 @@ MATERIAL_RATES:{
         'Điều hướng':'Navigation', 'Đóng menu':'Close menu',
         tab_calc:'Calculation', tab_admin:'Database', tab_settings:'Settings', tab_database:'Database',
         tab_ai:'Quick help', tab_about:'About', tab_report:'Report', tab_guide:'User guide', tab_project:'Project', tab_heatload:'Heat load',
+        tab_calc_m:'Calc', tab_admin_m:'Data',
         project_info:'Project info', import_from_hl:'Import airflow from Heat Load tab',
         customer:'Customer', project_name:'Project name',
         address:'Address', performer:'Performed by', exec_date:'Date', version:'Version',

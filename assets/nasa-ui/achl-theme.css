@@ -173,12 +173,18 @@ html:root .text-violet-400{color:var(--c-violet) !important}
 html:root .text-white{color:#ffffff !important}
 
 /* Thanh tab dưới cố định trên điện thoại (CHUAN_UI_UX 2.4) */
-#bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:2px;
-  padding:4px calc(4px + env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px));
+/* Thanh dưới chuẩn chung (giống .ui-bottombar của nasa-ui.css): viên icon 56×30, chữ 13px một dòng */
+#bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:0;
+  padding:6px calc(4px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px));
   background:var(--bg-raised);border-top:1px solid var(--border-dim)}
 @media (min-width:768px){#bottom-nav{display:none}}
-.achl-bottom-tab{flex:1 1 0;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:5px 2px;border:0;border-top:2.5px solid transparent;border-radius:10px;background:none;color:var(--text-mid);
-  font:inherit;font-size:13px;font-weight:600;line-height:1.15;text-align:center;cursor:pointer}
-.achl-bottom-tab svg{width:22px;height:22px;flex:none}
-.achl-bottom-tab.tab-active{color:var(--accent, #0a6ebd);border-top-color:currentColor;background:color-mix(in srgb, currentColor 10%, transparent)}
+.achl-bottom-tab{flex:1 1 0;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:0 1px;border:0;border-radius:0;background:none;color:var(--text-mid);
+  font:inherit;font-size:13px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;white-space:nowrap}
+.achl-bottom-tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.achl-bottom-tab svg{box-sizing:content-box;width:21px;height:21px;padding:4.5px 17.5px;border-radius:999px;flex:none;transition:background .15s}
+/* .nav-btn (thanh bên máy tính) dùng !important nên thanh dưới phải ghi đè bằng !important */
+#bottom-nav .achl-bottom-tab,#bottom-nav .achl-bottom-tab:hover{width:auto;padding:0 1px!important;border:0!important;border-radius:0!important;background:none!important;
+  color:var(--text-mid)!important;font-size:13px!important;font-weight:600!important;text-align:center}
+#bottom-nav .achl-bottom-tab.tab-active{color:var(--text-hi)!important;background:none!important;border-color:transparent!important}
+#bottom-nav .achl-bottom-tab.tab-active svg{color:var(--accent, #0a6ebd);background:color-mix(in srgb, var(--accent, #0a6ebd) 14%, transparent)}
