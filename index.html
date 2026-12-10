@@ -209,7 +209,7 @@ header {
    nhưng "th{...!important}"/"td{...!important}" ở đây (thiết kế cho giao diện nền tối của app)
    có độ ưu tiên CSS cao hơn inline style thường — nên trước khi loại trừ, MỌI <th>/<td> trong
    báo cáo bị ép về màu nền tối var(--bg-input) / chữ sáng gần trắng (--text-hi, --text-mid), đè lên màu
-   báo cáo tự đặt. Kết quả: chữ báo cáo (đặc biệt các ô <td> dữ liệu) hoá ra gần-trắng-trên-nền-
+   báo cáo tự đặt. Kết quả: chữ báo cáo (đặc biệt các ô <td> dữ liệu) hóa ra gần-trắng-trên-nền-
    trắng — vô hình — dù code báo cáo đã set color:#111 rõ ràng trên từng phần tử. Đây là NGUYÊN
    NHÂN THẬT của lỗi "chữ trùng màu nền" tái diễn nhiều lần trước đây; các lần sửa trước chỉ thêm
    inline color tường minh (đúng nhưng không đủ, vì !important của rule này vẫn đè lên trên). */

@@ -531,7 +531,7 @@
        Logic: tìm model nhỏ nhất trong catalog có capKW ≥ Q_required × (1+margin%)
        Ưu tiên theo equipType: FCU→cassette/ducted, AHU→AHU, PAU→PAU
 
-       @param qCoilKW: công suất lạnh cần (kW)
+       @param qCoilKW: năng suất lạnh cần (kW)
        @param equipType: 'AHU'|'PAU'|'FCU'|'VENT'
        @param designMarginPct: hệ số dự phòng (%)
        @param preferType: 'cassette'|'ducted'|'vertical' (cho FCU)
@@ -602,9 +602,9 @@
 
     // selectFanAuto — chọn quạt tự động theo lưu lượng (m³/h) + cột áp tĩnh yêu cầu (Pa),
     // dùng cho phòng VENT (thông gió thuần) và thiết bị gió thải cục bộ — khác cơ chế với
-    // selectEquipAuto (chọn theo công suất lạnh). Logic tương tự: ưu tiên 1 quạt đủ CẢ lưu
+    // selectEquipAuto (chọn theo năng suất lạnh). Logic tương tự: ưu tiên 1 quạt đủ CẢ lưu
     // lượng LẪN cột áp; nếu không có, dùng quạt lớn nhất × nhiều chiếc theo lưu lượng (cột áp
-    // vẫn phải đủ — quạt không "cộng cột áp" khi ghép song song như cách cộng công suất lạnh).
+    // vẫn phải đủ — quạt không "cộng cột áp" khi ghép song song như cách cộng năng suất lạnh).
     selectFanAuto({ airflowM3h, staticPaRequired=150, designMarginPct=10, preferType='axial' }){
       const catalog = App.data.FAN_CATALOG || [];
       if(!airflowM3h || airflowM3h<=0) return null;

@@ -245,7 +245,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       {type:'Nhà kho, lưu trữ thông thường', achMin:2, achMax:4},
       {type:'Nhà xưởng sản xuất/lắp ráp thông thường', achMin:4, achMax:10},
       {type:'Xưởng gia công cơ khí (phát sinh nhiệt/bụi nhẹ)', achMin:10, achMax:20},
-      {type:'Xưởng sơn, dung môi, hoá chất (cần pha loãng nồng độ hơi)', achMin:15, achMax:30},
+      {type:'Xưởng sơn, dung môi, hóa chất (cần pha loãng nồng độ hơi)', achMin:15, achMax:30},
       {type:'Xưởng hàn, nhiệt luyện, lò nung', achMin:20, achMax:40},
       {type:'Nhà xưởng thực phẩm (yêu cầu vệ sinh, kiểm soát côn trùng)', achMin:10, achMax:15}
     ],
@@ -284,7 +284,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
     // Dữ liệu khí hậu 63 tỉnh — lấy từ file dùng chung src/climate-vn.js (QCVN 02:2022/BXD Phụ lục A
     // + TCVN 5687:2010 Phụ lục B). Bảng này giữ các trường cũ để hiển thị trong tab Quản lý:
     // tv = cao nhất tuyệt đối năm, tn = thấp nhất tuyệt đối năm, tt = TB năm, rh = độ ẩm TB năm.
-    // Nhiệt độ/độ ẩm THIẾT KẾ điều hoà lấy theo cấp (I/II/III) qua CLIMATE_VN.design().
+    // Nhiệt độ/độ ẩm THIẾT KẾ điều hòa lấy theo cấp (I/II/III) qua CLIMATE_VN.design().
     climateSample: (window.CLIMATE_VN ? window.CLIMATE_VN.PROVINCES : []).map(p=>({province:p.province, station:p.station, tv:p.tMaxAbs, tn:p.tMinAbs, tt:p.tAvg, rh:p.rhAvg, borrowedFrom:p.borrowedFrom})),
     // ─────────────────────────────────────────────────────────────────────────
     // DỮ LIỆU KỸ THUẬT BỔ SUNG (Prompt HVAC Heat Load Calculator)
@@ -387,7 +387,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       {label:'Tải ngoài phòng — cao (K3=0.15)',  K3:0.15},
     ],
 
-    // EQUIP_TYPES — 4 loại hệ thống điều hoà (logic tính khác nhau)
+    // EQUIP_TYPES — 4 loại hệ thống điều hòa (logic tính khác nhau)
     equipTypes: [
       {code:'AHU',      name:'AHU (Air Handling Unit)',       color:'cyan',    note:'Gió tươi xử lý qua mixing point, không cộng thẳng Q_phòng'},
       {code:'PAU',      name:'PAU (Primary Air Unit)',        color:'violet',  note:'100% gió tươi; L_fresh = L_supply'},
@@ -1008,8 +1008,8 @@ MATERIAL_RATES:{
       {id:'xps',           cat:'insul',    name:'XPS xốp xanh (Extruded PS)',  lambda:0.030, rho:35,   note:'ASHRAE HOF 2021; 24-40 kg/m³'},
       {id:'pu_foam',       cat:'insul',    name:'PU Foam phun tại chỗ',        lambda:0.025, rho:30,   note:'ASHRAE HOF 2021; closed-cell'},
       {id:'pir_board',     cat:'insul',    name:'PIR panel / PIR board',       lambda:0.022, rho:32,   note:'ISO 10211; Face steel nhẹ'},
-      {id:'glasswool_24',  cat:'insul',    name:'Bông thuỷ tinh glasswool 24 kg/m³', lambda:0.038, rho:24, note:'ASHRAE HOF 2021 Table 1'},
-      {id:'glasswool_48',  cat:'insul',    name:'Bông thuỷ tinh glasswool 48 kg/m³', lambda:0.034, rho:48, note:'ASHRAE HOF 2021'},
+      {id:'glasswool_24',  cat:'insul',    name:'Bông thủy tinh glasswool 24 kg/m³', lambda:0.038, rho:24, note:'ASHRAE HOF 2021 Table 1'},
+      {id:'glasswool_48',  cat:'insul',    name:'Bông thủy tinh glasswool 48 kg/m³', lambda:0.034, rho:48, note:'ASHRAE HOF 2021'},
       {id:'rockwool_80',   cat:'insul',    name:'Bông đá rockwool 80 kg/m³',   lambda:0.040, rho:80,   note:'ASHRAE HOF 2021'},
       // ── Hoàn thiện ──
       {id:'gypsum_board',  cat:'finish',   name:'Tấm thạch cao (plasterboard)',lambda:0.16,  rho:800,  note:'ASHRAE HOF 2021'},
@@ -1049,7 +1049,7 @@ MATERIAL_RATES:{
       {id:'cas_7p0', type:'cassette', name:'FCU Cassette 7.0 kW',   capKW:7.0,   airflowM3h:2200, note:'≈ 23,884 BTU/h'},
       {id:'cas_10p0',type:'cassette', name:'FCU Cassette 10.0 kW',  capKW:10.0,  airflowM3h:3000, note:'≈ 34,120 BTU/h'},
       // Âm trần nối ống (ducted) — catalog thật DAIKIN "Horizontal Type Chilled Water
-      // Fan Coil Unit" (FWW-V/T/FUW-A series, 50Hz market, China). Công suất lạnh (W/kW)
+      // Fan Coil Unit" (FWW-V/T/FUW-A series, 50Hz market, China). Năng suất lạnh (W/kW)
       // và lưu lượng gió (tốc High) lấy từ bảng thông số kỹ thuật chuẩn 2-pipe/4 hàng ống,
       // ESP 50Pa (FWW-VF/TF) — kỹ sư vẫn cần xác nhận model cụ thể với nhà phân phối DAIKIN.
       {id:'fww200vf', type:'ducted', name:'DAIKIN FWW200VF',  capKW:2.50,  airflowM3h:340,  note:'ESP 50Pa'},
@@ -1067,7 +1067,7 @@ MATERIAL_RATES:{
       {id:'fww1600tf',type:'ducted', name:'DAIKIN FWW1600TF', capKW:14.70, airflowM3h:2700, note:'ESP 50Pa'},
       {id:'fww1800tf',type:'ducted', name:'DAIKIN FWW1800TF', capKW:17.50, airflowM3h:3150, note:'ESP 50Pa'},
       {id:'fww2000tf',type:'ducted', name:'DAIKIN FWW2000TF', capKW:20.60, airflowM3h:3600, note:'ESP 50Pa'},
-      // FUW-A — dòng ESP cao (ceiling unit siêu mỏng), cùng catalog DAIKIN, công suất lạnh
+      // FUW-A — dòng ESP cao (ceiling unit siêu mỏng), cùng catalog DAIKIN, năng suất lạnh
       // "4 Rows (return air)" theo bảng nominal capacity, kèm ESP thiết kế của từng size.
       {id:'fuw015a', type:'ducted', name:'DAIKIN FUW015A (ESP cao)', capKW:7,  airflowM3h:1500, note:'ESP 70Pa'},
       {id:'fuw020a', type:'ducted', name:'DAIKIN FUW020A (ESP cao)', capKW:12, airflowM3h:2000, note:'ESP 100Pa'},
@@ -1146,7 +1146,7 @@ MATERIAL_RATES:{
 
     // FAN_CATALOG — quạt thông gió/hút thải, dùng cho phòng loại VENT (thông gió thuần,
     // không làm lạnh) và các thiết bị gió thải cục bộ. Chọn theo lưu lượng (m³/h) + cột áp
-    // tĩnh (Pa) thay vì công suất lạnh — khác hẳn FCU_CATALOG. Dữ liệu tổng hợp tham khảo thị
+    // tĩnh (Pa) thay vì năng suất lạnh — khác hẳn FCU_CATALOG. Dữ liệu tổng hợp tham khảo thị
     // trường VN, không phải catalog thật của hãng nào (giống FCU_CATALOG ở trên).
     FAN_CATALOG:[
       // Quạt hướng trục nối ống (axial inline) — phổ biến cho thông gió chung, gió tươi
@@ -1184,7 +1184,7 @@ MATERIAL_RATES:{
         customer:'Khách hàng', project_name:'Tên dự án',
         address:'Địa chỉ', performer:'Người thực hiện', exec_date:'Ngày thực hiện', version:'Phiên bản',
         room_type:'Loại phòng', cleanroom:'Phòng sạch', datacenter:'Data Center', elecroom:'Phòng điện/Tủ điện',
-        save:'Lưu', calculate:'Tính toán', add_row:'Thêm dòng', delete:'Xoá', export:'Xuất', import:'Nhập',
+        save:'Lưu', calculate:'Tính toán', add_row:'Thêm dòng', delete:'Xóa', export:'Xuất', import:'Nhập',
         diagnostics:'Chẩn đoán', pass_stamp:'ĐẠT', warn_yellow:'CẢNH BÁO', fail_red:'LỖI',
         ready:'Sẵn sàng', calculating:'Đang tính...', auto_saved:'Đã tự lưu lúc',
         elec_devices_title:'Tải nhiệt thiết bị điện', branch_table_title:'Bảng nhánh ống gió',
@@ -1214,15 +1214,15 @@ MATERIAL_RATES:{
         room_n:'Phòng {n}',
         motor_unassigned_warning:'{n} motor chưa gán phòng (nền cam) — nhiệt tỏa sẽ không được tính vào bất kỳ phòng nào!',
         para_unassigned_warning:'{n} tải ký sinh chưa gán phòng (viền cam)',
-        confirm_del_parasitic_title:'Xoá tải ký sinh "{name}"?',
-        confirm_del_branch_title:'Xoá nhánh "{name}"?',
-        confirm_del_branch_msg_children:'Không thể hoàn tác. Nhánh này đang có {n} nhánh con — các nhánh con sẽ trở thành nhánh gốc mới, không bị xoá theo.',
+        confirm_del_parasitic_title:'Xóa tải ký sinh "{name}"?',
+        confirm_del_branch_title:'Xóa nhánh "{name}"?',
+        confirm_del_branch_msg_children:'Không thể hoàn tác. Nhánh này đang có {n} nhánh con — các nhánh con sẽ trở thành nhánh gốc mới, không bị xóa theo.',
         confirm_del_room_title:'Xóa phòng "{name}"?',
         confirm_del_floor_title:'Xóa {name}?',
-        confirm_del_group_title:'Xoá nhóm thiết bị "{name}"?',
-        confirm_del_group_rooms:'{n} phòng đang gán nhóm này sẽ mất liên kết (không bị xoá, chỉ gỡ nhóm).',
+        confirm_del_group_title:'Xóa nhóm thiết bị "{name}"?',
+        confirm_del_group_rooms:'{n} phòng đang gán nhóm này sẽ mất liên kết (không bị xóa, chỉ gỡ nhóm).',
         confirm_del_group_branches:'{n} nhánh ống đang thuộc nhóm này sẽ không còn nằm trong cụm thiết bị nào ở Tab Tính Toán.',
-        confirm_del_motor_title:'Xoá motor "{name}"?',
+        confirm_del_motor_title:'Xóa motor "{name}"?',
         duct_import_found_rooms:'Tìm thấy <span class="text-emerald-400 font-medium">{n} phòng</span> đã tính trong Tab Phụ Tải Nhiệt. Import lưu lượng L_cấp làm đầu vào nhánh ống chính.',
         duct_current_table_count:'Bảng ống hiện tại có {n} nhánh.',
         rooms_count_col:'Phòng',
@@ -1328,9 +1328,9 @@ MATERIAL_RATES:{
         'Lưu tải ký sinh này thành mẫu để tái sử dụng cho phòng khác':'Save this parasitic load as a template for reuse on other rooms',
         'Thêm tải ký sinh':'Add parasitic load',
         'Tải ký sinh trong phòng ĐHKK nhà máy chế biến: IQF/mạ băng/đá vảy hút nhiệt (âm) → giảm tải ĐHKK. Rotor tỏa nhiệt (dương). Peak Design: không trừ tải âm (conservative).':'Parasitic loads in industrial AC rooms: IQF/glazing/ice flake units remove heat (negative) → reduce the AC load. Rotor releases heat (positive). Peak Design: negative loads are not subtracted (conservative).',
-        'Không thể hoàn tác.':'This cannot be undone.', 'Xoá tải ký sinh':'Delete parasitic load', 'này':'this',
+        'Không thể hoàn tác.':'This cannot be undone.', 'Xóa tải ký sinh':'Delete parasitic load', 'này':'this',
 
-        // Xác nhận trước khi xoá (branch/room/floor/group/motor)
+        // Xác nhận trước khi xóa (branch/room/floor/group/motor)
         confirm_del_branch_title:'Delete branch "{name}"?',
         confirm_del_branch_msg_children:'This cannot be undone. This branch currently has {n} child branch(es) — the children will become new root branches, they will not be deleted.',
         confirm_del_room_title:'Delete room "{name}"?',
@@ -1339,9 +1339,9 @@ MATERIAL_RATES:{
         confirm_del_group_rooms:'{n} room(s) assigned to this group will lose that link (not deleted, just unassigned).',
         confirm_del_group_branches:'{n} duct branch(es) in this group will no longer belong to any equipment cluster in the Calc tab.',
         confirm_del_motor_title:'Delete motor "{name}"?',
-        'Xoá nhánh':'Delete branch', 'Xóa phòng':'Delete room', 'tầng này':'this floor',
+        'Xóa nhánh':'Delete branch', 'Xóa phòng':'Delete room', 'tầng này':'this floor',
         'Xóa tầng & phòng':'Delete floor & rooms', 'Toàn bộ phòng thuộc tầng này cũng bị xóa.':'All rooms on this floor will also be deleted.',
-        'Xoá nhóm':'Delete group', 'Xoá motor':'Delete motor',
+        'Xóa nhóm':'Delete group', 'Xóa motor':'Delete motor',
         'Nhiệt tỏa của motor này sẽ không còn được tính vào phòng nào.':'This motor\'s heat gain will no longer be counted for any room.',
         'Không thể hoàn tác. Nhiệt tỏa của motor này sẽ không còn được tính vào phòng nào.':'This cannot be undone. This motor\'s heat gain will no longer be counted for any room.',
 
@@ -1386,7 +1386,7 @@ MATERIAL_RATES:{
         'Σζ phụ kiện':'Fitting Σζ', 'Cách nhiệt':'Insulation', 'Dày cách nhiệt (mm)':'Insulation thickness (mm)',
         'T môi trường (°C)':'Ambient T (°C)', 'Lọc (nếu ống này qua bộ lọc)':'Filter (if this duct passes through a filter)',
         '(Không)':'(None)',
-        'Chung / chưa gán thiết bị':'General / no equipment assigned', 'Thiết bị đã bị xoá':'Equipment deleted',
+        'Chung / chưa gán thiết bị':'General / no equipment assigned', 'Thiết bị đã bị xóa':'Equipment deleted',
         '{n} nhánh gốc':'{n} root branch(es)', '+ nhánh gốc':'+ root branch',
         'Chưa có nhánh ống. Thêm thủ công hoặc Import từ Tab Phụ Tải Nhiệt.':'No duct branches yet. Add manually or import from the Heat Load tab.',
         'Critical path (nhánh màu cam):':'Critical path (orange branch):',
@@ -1536,7 +1536,7 @@ MATERIAL_RATES:{
         'Model quạt đề xuất':'Suggested fan model', 'Tổng lưu lượng quạt':'Total fan airflow',
         'Model quạt tham khảo catalog thị trường VN, cột áp là giá trị mặc định/ước tính (chưa tính tổn thất ma sát ống gió chi tiết) — kỹ sư cần xác nhận cột áp thực tế theo bảng nhánh ống gió và xác nhận model với nhà sản xuất trước khi chọn thiết bị chính thức.':'Fan models reference the VN market catalog; static pressure is a default/estimated value (detailed duct friction loss not included) — the engineer must confirm actual static pressure from the duct branch table and confirm the model with the manufacturer before finalizing equipment selection.',
         'ΔP ma sát(Pa)':'ΔP friction(Pa)', 'Đạt':'Pass',
-        'Diện tích sàn hợp lệ (đã nhập L×W hoặc diện tích tuỳ chỉnh)':'Valid floor area (L×W or custom area entered)',
+        'Diện tích sàn hợp lệ (đã nhập L×W hoặc diện tích tùy chỉnh)':'Valid floor area (L×W or custom area entered)',
         'Gió hồi không âm (Q_hồi ≥ 0)':'Non-negative return air (Q_return ≥ 0)',
         'ACH nằm trong dải khuyến nghị theo loại phòng':'ACH within the recommended range for the room type',
         'ACH áp dụng ≥ khuyến nghị tối thiểu':'Applied ACH ≥ recommended minimum',
@@ -1552,7 +1552,7 @@ MATERIAL_RATES:{
         'Chuyển đơn vị IP (CFM, in.w.g, °F) sẽ bổ sung ở phiên bản kế tiếp — toàn bộ công thức hiện hành tính theo SI.':'IP unit support (CFM, in.w.g, °F) will be added in a future version — all current formulas use SI.',
         'MultiHVAC Calculator hỗ trợ tính chọn lưu lượng gió, ống gió và thiết bị AHU/FCU/CRAC cho 3 môi trường: Phòng sạch, Data Center, Phòng điện/Tủ điện.':'MultiHVAC Calculator helps size airflow, ductwork, and AHU/FCU/CRAC equipment for 3 environments: Cleanroom, Data Center, and Electrical Room.',
         'Tiêu chuẩn áp dụng':'Applicable standards', 'Phòng sạch':'Cleanroom',
-        'Thông gió, điều hoà không khí':'Ventilation, air conditioning', 'Số liệu khí hậu xây dựng':'Construction climate data',
+        'Thông gió, điều hòa không khí':'Ventilation, air conditioning', 'Số liệu khí hậu xây dựng':'Construction climate data',
 
         // Tab Quản Lý Dự Án & DB — Admin
         'Tạo/quản lý dự án trong':'Create/manage projects in',
@@ -1629,7 +1629,7 @@ MATERIAL_RATES:{
         'Xuất báo cáo':'Exporting the report',
         'PDF đa trang (kèm mộc PASS, bảng per-room) + Excel 5 sheet (Tổng quan · Chi tiết phòng · Motor · Ký sinh · Ống gió). Tên file kèm ngày tháng tự động.':'Multi-page PDF (includes a PASS stamp, per-room table) + 5-sheet Excel (Overview · Room details · Motors · Parasitic · Ductwork). Filename automatically includes the date.',
         'Quản lý dữ liệu & sao lưu':'Data management & backup', 'Quản Lý Dự Án':'Project Management',
-        'tạo/nạp/xoá dự án (IndexedDB, không đồng bộ qua internet). Cột "Phòng" cho biết số phòng nhiệt tải đã khai báo. Export .json để sao lưu toàn bộ (bao gồm cả ống gió + phụ tải), Import .json để khôi phục.':'create/load/delete projects (IndexedDB, not synced over the internet). The "Rooms" column shows how many heat-load rooms have been entered. Export .json to back up everything (including ductwork + heat load), Import .json to restore.',
+        'tạo/nạp/xóa dự án (IndexedDB, không đồng bộ qua internet). Cột "Phòng" cho biết số phòng nhiệt tải đã khai báo. Export .json để sao lưu toàn bộ (bao gồm cả ống gió + phụ tải), Import .json để khôi phục.':'create/load/delete projects (IndexedDB, not synced over the internet). The "Rooms" column shows how many heat-load rooms have been entered. Export .json to back up everything (including ductwork + heat load), Import .json to restore.',
         'Phím tắt':'Keyboard shortcuts', 'tìm nhanh':'quick search', 'tính toán':'calculate',
         'lưu ngay':'save immediately', 'phím số':'number keys', 'chuyển tab.':'switch tabs.',
         'Giới hạn & lưu ý':'Limitations & notes',
@@ -1689,8 +1689,8 @@ MATERIAL_RATES:{
         '{n} phòng · ESP tổng xem kết quả · {f} cờ validation.':'{n} room(s) · see results for total ESP · {f} validation flag(s).',
         'Đã tạo dự án mới.':'New project created.',
         'Đã nạp dự án: {name} · {n} phòng nhiệt tải':'Loaded project: {name} · {n} heat-load room(s)',
-        'Xoá dự án?':'Delete project?', 'Hành động này không thể hoàn tác.':'This action cannot be undone.',
-        'Xoá':'Delete', 'Đã xoá dự án.':'Project deleted.', 'Đã export dữ liệu .json':'Exported .json data',
+        'Xóa dự án?':'Delete project?', 'Hành động này không thể hoàn tác.':'This action cannot be undone.',
+        'Xóa':'Delete', 'Đã xóa dự án.':'Project deleted.', 'Đã export dữ liệu .json':'Exported .json data',
         'Đã nhập {n} dự án.':'Imported {n} project(s).', 'Lỗi import:':'Import error:', 'Nhập dữ liệu':'Import data', 'Xuất dữ liệu':'Export data',
         'Không đọc được dòng dữ liệu hợp lệ.':'No valid data rows could be read.',
         'Đã nhập {n} dòng dữ liệu khí hậu.':'Imported {n} climate data row(s).',
@@ -1752,7 +1752,7 @@ MATERIAL_RATES:{
         'Tỉnh/thành phố':'Province/city',
         'Chọn tỉnh/thành':'Select province/city',
         'Số liệu khí hậu theo QCVN 02:2022/BXD.':'Climate data per QCVN 02:2022/BXD.',
-        'Cấp điều hoà (TCVN 5687:2010)':'Air-conditioning class (TCVN 5687:2010)', 'cấp':'class',
+        'Cấp điều hòa (TCVN 5687:2010)':'Air-conditioning class (TCVN 5687:2010)', 'cấp':'class',
         'Cấp I (m = 35 h/năm)':'Class I (m = 35 h/yr)', 'Cấp II (m = 150 h/năm)':'Class II (m = 150 h/yr)', 'Cấp III (m = 350 h/năm)':'Class III (m = 350 h/yr)',
         'Công trình đặc biệt quan trọng':'Critical facilities', 'Công trình thông thường, nhà công nghiệp':'Typical buildings, industrial', 'Công trình không đòi hỏi cao':'Low-requirement buildings',
         'Thông số ngoài trời theo TCVN 5687:2010 Phụ lục B, địa phương {ref}: t = {t} °C, φ = {rh} %, tư = {twb} °C.':'Outdoor design per TCVN 5687:2010 Annex B, reference location {ref}: t = {t} °C, φ = {rh} %, twb = {twb} °C.',

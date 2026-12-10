@@ -7,7 +7,7 @@
 // 2. Nút "+ nhánh gốc" trên tiêu đề mỗi cụm thiết bị tạo đúng 1 nhánh GỐC mới cùng
 //    equipGroupId — hỗ trợ đúng trường hợp 1 thiết bị ra 2 nhánh chính trở lên.
 // 3. Các nhánh gốc được nhóm đúng theo equipGroupId thành từng cụm riêng biệt, không lẫn.
-// 4. Nút xổ/thu "Thông tin chung" chỉ đổi hiển thị (UI-only), không tạo/xoá dữ liệu.
+// 4. Nút xổ/thu "Thông tin chung" chỉ đổi hiển thị (UI-only), không tạo/xóa dữ liệu.
 //
 // Đồng thời bảo vệ 1 lỗi thật phát hiện khi xây tính năng này: nhánh import từ Tab Phụ Tải
 // Nhiệt (_doImportHL) trước đây hoàn toàn không có .id — _buildBranchTree() dùng id giả
@@ -79,7 +79,7 @@ module.exports = function(App, T){
       assertTrue(!!panel.querySelector('[data-baddroot="g2"]'), 'Phải có nút "+ nhánh gốc" riêng cho cụm g2');
     });
 
-    test('Nút xổ/thu "Thông tin chung" chỉ đổi hiển thị — không tạo/xoá bất kỳ nhánh nào', () => {
+    test('Nút xổ/thu "Thông tin chung" chỉ đổi hiển thị — không tạo/xóa bất kỳ nhánh nào', () => {
       App.state.branches = [{id:'root1', name:'Ống chính', qM3h:5000, vMs:7, vType:'mainDuct', parentId:'', equipGroupId:''}];
       let panel = render();
       const card = panel.querySelector('[data-bidx="0"]');

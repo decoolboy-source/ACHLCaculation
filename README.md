@@ -11,11 +11,11 @@ Mở file `index.html` bằng trình duyệt bất kỳ (Chrome, Safari, Edge...
 Đây là cách để bạn (và bất kỳ ai bạn chia sẻ link) mở app qua 1 đường link, cài vào điện thoại/máy tính như app thật, và dùng offline hoàn toàn sau lần mở đầu tiên. Làm 1 lần duy nhất:
 
 1. Tạo tài khoản [GitHub](https://github.com) (miễn phí) nếu chưa có.
-2. Tạo 1 "repository" mới (nút **New** màu xanh trên trang GitHub), đặt tên tuỳ ý (VD `multihvac-calculator`), để **Public**.
+2. Tạo 1 "repository" mới (nút **New** màu xanh trên trang GitHub), đặt tên tùy ý (VD `multihvac-calculator`), để **Public**.
 3. Tải toàn bộ nội dung thư mục này lên repository đó — cách dễ nhất: kéo-thả toàn bộ file/thư mục vào ô "uploading an existing file" ngay trên trang web GitHub (không cần dùng dòng lệnh git).
 4. Vào **Settings → Pages** của repository đó. Ở mục "Branch", chọn `main` và thư mục `/ (root)`, bấm **Save**.
 5. Đợi khoảng 1-2 phút, GitHub sẽ cho bạn 1 đường link dạng `https://<tên-tài-khoản>.github.io/<tên-repo>/` — đây chính là link app của bạn, mở được từ bất kỳ đâu có mạng.
-6. Mở link đó trên điện thoại → trình duyệt sẽ cho tuỳ chọn **"Thêm vào Màn hình chính" / "Add to Home Screen" / "Install App"** — làm theo, app sẽ có icon riêng như app thật, mở được cả khi không có mạng.
+6. Mở link đó trên điện thoại → trình duyệt sẽ cho tùy chọn **"Thêm vào Màn hình chính" / "Add to Home Screen" / "Install App"** — làm theo, app sẽ có icon riêng như app thật, mở được cả khi không có mạng.
 
 **Cập nhật app sau này:** mỗi khi bạn (hoặc AI) sửa code và tải file mới lên GitHub, cần mở file `sw.js`, đổi số ở dòng `const CACHE_VERSION = 'v1';` thành `'v2'`, `'v3'`... thì người dùng mới nhận được bản mới (đây là quy tắc bắt buộc của cơ chế offline — nếu không đổi số, trình duyệt cứ dùng mãi bản cũ đã lưu sẵn).
 
@@ -94,8 +94,8 @@ tests/
 Người dùng phát hiện khoảng trống thiết kế có thật: bảng "Thiết bị lựa chọn" trong báo cáo chỉ lọc theo `Q_coil > 0` (thiết bị làm lạnh), khiến MỌI phòng loại VENT (thông gió thuần — vốn đã có sẵn trong dữ liệu app với ghi chú "Q_coil=0, chỉ chọn quạt" nhưng chưa từng triển khai) và MỌI thiết bị gió thải cục bộ hoàn toàn biến mất khỏi báo cáo, dù chúng vẫn cần 1 thiết bị thật (quạt) để vận hành.
 
 Đã triển khai đầy đủ theo 3 phần đã thống nhất:
-1. **`FAN_CATALOG`** — catalog quạt tham khảo (hướng trục, ly tâm, hút mái, hút tường), phân loại theo lưu lượng (m³/h) + cột áp (Pa) thay vì công suất lạnh.
-2. **`selectFanAuto()`** — hàm chọn quạt tự động, tìm quạt nhỏ nhất đủ CẢ lưu lượng lẫn cột áp yêu cầu (khác cơ chế `selectEquipAuto` theo công suất lạnh).
+1. **`FAN_CATALOG`** — catalog quạt tham khảo (hướng trục, ly tâm, hút mái, hút tường), phân loại theo lưu lượng (m³/h) + cột áp (Pa) thay vì năng suất lạnh.
+2. **`selectFanAuto()`** — hàm chọn quạt tự động, tìm quạt nhỏ nhất đủ CẢ lưu lượng lẫn cột áp yêu cầu (khác cơ chế `selectEquipAuto` theo năng suất lạnh).
 3. **Nhóm thiết bị hỗ trợ loại VENT** — dropdown tạo nhóm thiết bị giờ có thêm lựa chọn VENT, phòng thông gió thuần gán được vào nhóm giống AHU/PAU/FCU. Sửa luôn câu chữ gây hiểu lầm cũ ("FCU/VENT không thuộc nhóm nào") thành trung lập, đúng thực tế.
 4. **Bảng báo cáo mới "Quạt thông gió / gió thải cục bộ"** — liệt kê riêng mọi phòng VENT và mọi thiết bị gió thải cục bộ, kèm model quạt đề xuất, không còn bị bỏ sót khỏi hồ sơ thiết kế.
 

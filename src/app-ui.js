@@ -518,7 +518,7 @@
       const clusterLabel=gid=>{
         if(!gid) return App.ui.t('Chung / chưa gán thiết bị');
         const g=(App.state.hlEquipGroups||[]).find(x=>x.id===gid);
-        return g ? `${g.equipType||'AHU'} ${g.name||g.id}` : App.ui.t('Thiết bị đã bị xoá');
+        return g ? `${g.equipType||'AHU'} ${g.name||g.id}` : App.ui.t('Thiết bị đã bị xóa');
       };
       const clustersHtml=clusters.map(cl=>`
         <div class="mb-3">
@@ -642,7 +642,7 @@
         App.admin.autoSave(); this.render();
       });
 
-      // Delete branch — xác nhận trước khi xoá: xoá 1 nhánh có nhánh con bên dưới sẽ khiến
+      // Delete branch — xác nhận trước khi xóa: xóa 1 nhánh có nhánh con bên dưới sẽ khiến
       // các nhánh con đó tự động "thăng cấp" thành nhánh gốc mới (xử lý êm, không lỗi — xem
       // _buildBranchTree), nhưng người dùng cần biết trước việc đó sắp xảy ra thay vì bất ngờ
       // thấy cấu trúc cây đổi khác sau khi bấm nhầm.
@@ -655,7 +655,7 @@
           childCount>0
             ? App.ui.t('confirm_del_branch_msg_children',{n:childCount})
             : App.ui.t('Không thể hoàn tác.'),
-          App.ui.t('Xoá nhánh'),
+          App.ui.t('Xóa nhánh'),
           ()=>{
             App.state.branches.splice(idx,1);
             App.admin.autoSave(); this.render();
@@ -1562,7 +1562,7 @@
             </select>
           </div>
           <div style="margin-bottom:12px">
-            <label>${App.ui.t('Cấp điều hoà (TCVN 5687:2010)')}</label>
+            <label>${App.ui.t('Cấp điều hòa (TCVN 5687:2010)')}</label>
             <select data-cf="level" style="width:100%">
               ${(window.CLIMATE_VN?CLIMATE_VN.LEVELS:[]).map(L=>`<option value="${L.id}" ${(cl.level||'II')===L.id?'selected':''}>${App.ui.t(L.label)} — ${App.ui.t(L.use)}</option>`).join('')}
             </select>
@@ -2694,7 +2694,7 @@
       root.querySelectorAll('[data-pdel]').forEach(b=>b.addEventListener('click',()=>{
         const i=parseInt(b.getAttribute('data-pdel'));
         const p=this.P()[i]; if(!p) return;
-        App.ui.showConfirm(App.ui.t('confirm_del_parasitic_title',{name:p.name||App.ui.t('này')}),App.ui.t('Không thể hoàn tác.'),App.ui.t('Xoá tải ký sinh'),()=>{
+        App.ui.showConfirm(App.ui.t('confirm_del_parasitic_title',{name:p.name||App.ui.t('này')}),App.ui.t('Không thể hoàn tác.'),App.ui.t('Xóa tải ký sinh'),()=>{
           this.P().splice(i,1); this.save(); this.render();
         });
       }));
@@ -3590,7 +3590,7 @@
           App.ui.t('Không thể hoàn tác.')
             +(roomsInGroup>0?' '+App.ui.t('confirm_del_group_rooms',{n:roomsInGroup}):'')
             +(branchesInGroup>0?' '+App.ui.t('confirm_del_group_branches',{n:branchesInGroup}):''),
-          App.ui.t('Xoá nhóm'),
+          App.ui.t('Xóa nhóm'),
           ()=>{
             this.G().splice(i,1);
             this.R().forEach(r=>{ if(r.groupId===g.id) r.groupId=null; });
@@ -3705,7 +3705,7 @@
               // Auto-fill pressACH
               if(bt.pressACHMin) this.R()[rid].pressACH=bt.pressACHMin;
               // Phòng thuộc standardModule 'cleanroom' → mặc định chọn hệ ISO
-              // (tổng quát hoá theo bt.standardModule thay vì hardcode theo id,
+              // (tổng quát hóa theo bt.standardModule thay vì hardcode theo id,
               // để mở rộng thêm standardModule khác sau này không cần sửa đây)
               if(bt.standardModule==='cleanroom'){
                 this.R()[rid].classSystem='ISO';
@@ -4005,7 +4005,7 @@
       root.querySelectorAll('[data-mdel]').forEach(b=>b.addEventListener('click',()=>{
         const i=parseInt(b.getAttribute('data-mdel'));
         const m=this.M()[i]; if(!m) return;
-        App.ui.showConfirm(App.ui.t('confirm_del_motor_title',{name:m.name||App.ui.t('này')}),App.ui.t('Không thể hoàn tác. Nhiệt tỏa của motor này sẽ không còn được tính vào phòng nào.'),App.ui.t('Xoá motor'),()=>{
+        App.ui.showConfirm(App.ui.t('confirm_del_motor_title',{name:m.name||App.ui.t('này')}),App.ui.t('Không thể hoàn tác. Nhiệt tỏa của motor này sẽ không còn được tính vào phòng nào.'),App.ui.t('Xóa motor'),()=>{
           this.M().splice(i,1); this.save(); this.render();
         });
       }));
@@ -4502,7 +4502,7 @@
             <p>${App.ui.t('Tab')} <b>${App.ui.t('tab_report')}</b>: ${App.ui.t('PDF đa trang (kèm mộc PASS, bảng per-room) + Excel 5 sheet (Tổng quan · Chi tiết phòng · Motor · Ký sinh · Ống gió). Tên file kèm ngày tháng tự động.')}</p>`)}
 
           ${section(App.ui.t('Quản lý dữ liệu & sao lưu'), `
-            <p>${App.ui.t('Tab')} <b>${App.ui.t('Quản Lý Dự Án')}</b>: ${App.ui.t('tạo/nạp/xoá dự án (IndexedDB, không đồng bộ qua internet). Cột "Phòng" cho biết số phòng nhiệt tải đã khai báo. Export .json để sao lưu toàn bộ (bao gồm cả ống gió + phụ tải), Import .json để khôi phục.')}</p>`)}
+            <p>${App.ui.t('Tab')} <b>${App.ui.t('Quản Lý Dự Án')}</b>: ${App.ui.t('tạo/nạp/xóa dự án (IndexedDB, không đồng bộ qua internet). Cột "Phòng" cho biết số phòng nhiệt tải đã khai báo. Export .json để sao lưu toàn bộ (bao gồm cả ống gió + phụ tải), Import .json để khôi phục.')}</p>`)}
 
           ${section(App.ui.t('Phím tắt'), `
             <p><kbd class="font-mono-data bg-slate-800 px-1 rounded">Ctrl/Cmd+K</kbd> ${App.ui.t('tìm nhanh')} ·
@@ -4686,7 +4686,7 @@
               <li>ASHRAE Fundamentals Ch.18, Ch.21</li>
               <li>ASHRAE TC9.9 (2021) — Data Center Thermal Guidelines</li>
               <li>SMACNA HVAC Duct Construction Standards</li>
-              <li>TCVN 5687:2010 — ${App.ui.t('Thông gió, điều hoà không khí')}</li>
+              <li>TCVN 5687:2010 — ${App.ui.t('Thông gió, điều hòa không khí')}</li>
               <li>QCVN 02:2022/BXD — ${App.ui.t('Số liệu khí hậu xây dựng')}</li>
             </ul>
           </div>
@@ -5108,11 +5108,11 @@
 
     confirmDeleteProject(id){
       this.openModal(`
-        <h3 class="font-medium mb-3 text-red-400">${App.ui.t('Xoá dự án?')}</h3>
+        <h3 class="font-medium mb-3 text-red-400">${App.ui.t('Xóa dự án?')}</h3>
         <p class="text-sm text-slate-400 mb-4">${App.ui.t('Hành động này không thể hoàn tác.')}</p>
         <div class="flex justify-end gap-2">
           <button id="modal-cancel" class="px-3 py-1.5 text-sm border border-slate-700 rounded-lg">${App.ui.t('Hủy')}</button>
-          <button id="modal-confirm" class="px-3 py-1.5 text-sm bg-red-600 rounded-lg">${App.ui.t('Xoá')}</button>
+          <button id="modal-confirm" class="px-3 py-1.5 text-sm bg-red-600 rounded-lg">${App.ui.t('Xóa')}</button>
         </div>
       `);
       document.getElementById('modal-cancel').addEventListener('click', ()=> this.closeModal());
@@ -5120,7 +5120,7 @@
         await App.db.deleteProject(id);
         this.closeModal();
         App.ui.admin.render();
-        App.ui.toast('ok',App.ui.t('Đã xoá dự án.'));
+        App.ui.toast('ok',App.ui.t('Đã xóa dự án.'));
       });
     },
 
@@ -5436,7 +5436,7 @@
              VENT (thông gió thuần, Q_coil=0 theo đúng thiết kế) và MỌI thiết bị gió thải cục
              bộ đều bị loại hoàn toàn khỏi báo cáo — dù chúng vẫn cần 1 thiết bị thật (quạt)
              để vận hành. Bảng riêng này dùng selectFanAuto() (chọn theo lưu lượng+cột áp,
-             khác cơ chế selectEquipAuto theo công suất lạnh) để không bỏ sót nhóm thiết bị
+             khác cơ chế selectEquipAuto theo năng suất lạnh) để không bỏ sót nhóm thiết bị
              này khỏi hồ sơ thiết kế — đúng tinh thần "MultiHVAC" (không chỉ phần đã làm lạnh). -->
         ${(()=>{
           const fanRows=[];
@@ -5519,7 +5519,7 @@
           };
           const knownCodes = ['MISS_AREA','RETURN_NEG','ACH_OUT','ACH_LOW','MOTOR_LOW_FL','FRESH_MIN','ACH_FRESH_MIN','PARTITION'];
           const rowsHtml = [
-            rowFor(App.ui.t('Diện tích sàn hợp lệ (đã nhập L×W hoặc diện tích tuỳ chỉnh)'), 'MISS_AREA'),
+            rowFor(App.ui.t('Diện tích sàn hợp lệ (đã nhập L×W hoặc diện tích tùy chỉnh)'), 'MISS_AREA'),
             rowFor(App.ui.t('Gió hồi không âm (Q_hồi ≥ 0)'), 'RETURN_NEG'),
             rowFor(App.ui.t('ACH nằm trong dải khuyến nghị theo loại phòng'), 'ACH_OUT'),
             rowFor(App.ui.t('ACH áp dụng ≥ khuyến nghị tối thiểu'), 'ACH_LOW'),

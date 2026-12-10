@@ -15,7 +15,7 @@ module.exports = function(App, T){
         'Phòng có L=10, W=8 hợp lệ nhưng vẫn bị báo MISS_AREA — bug đọc sai field đã quay lại');
     });
 
-    test('Phòng hình tuỳ chỉnh (customAreaM2) hợp lệ KHÔNG được báo lỗi thiếu diện tích', () => {
+    test('Phòng hình tùy chỉnh (customAreaM2) hợp lệ KHÔNG được báo lỗi thiếu diện tích', () => {
       const room = { name: 'Phòng custom', equipType: 'AHU', roomShape: 'custom', customAreaM2: 45 };
       const { flags } = C.runValidation([room], [], [], [], []);
       assertTrue(!flags.some(f => f.code === 'MISS_AREA'));
