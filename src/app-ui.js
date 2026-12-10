@@ -4680,7 +4680,7 @@
               <li>QCVN 02:2022/BXD — ${App.ui.t('Số liệu khí hậu xây dựng')}</li>
             </ul>
           </div>
-          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-800/70">Created by Quocde · Ver 2606.22.01</div>
+          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-800/70">Created by Quocde · Ver 1.0.0</div>
         </div>
       `);
       App.ui.bindPanelToggles(root);
@@ -5230,7 +5230,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e293b;padding-bottom:8px;margin-bottom:10px;color:#111;">
           <div>
             <div style="font-size:16px;font-weight:bold;color:#0f172a;">${App.ui.t('report_title')}</div>
-            <div style="font-size:10px;color:#64748b;">MultiHVAC Calculator · Ver 2606.22.01 · ${new Date().toLocaleDateString('vi-VN')}</div>
+            <div style="font-size:10px;color:#64748b;">MultiHVAC Calculator · Ver 1.0.0 · ${new Date().toLocaleDateString('vi-VN')}</div>
           </div>
           <div style="border:2px solid ${stampColor};color:${stampColor};padding:5px 12px;font-weight:bold;border-radius:6px;transform:rotate(-4deg);font-size:13px;">${stampText}</div>
         </div>
@@ -5550,7 +5550,7 @@
             </td>
           </tr>
         </table>
-        <div style="margin-top:14px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:9px;color:#6b7f96;">${App.ui.t('Tạo bởi:')} MultiHVAC Calculator · Created by Quocde · Ver 2606.22.01 — ${App.ui.t('report_footer_note')}</div>
+        <div style="margin-top:14px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:9px;color:#6b7f96;">${App.ui.t('Tạo bởi:')} MultiHVAC Calculator · Created by Quocde · Ver 1.0.0 — ${App.ui.t('report_footer_note')}</div>
       </div>`;
     },
 

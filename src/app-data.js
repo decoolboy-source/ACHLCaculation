@@ -2013,7 +2013,7 @@ MATERIAL_RATES:{
     async exportAllJSON(){
       const projects = await this.listProjects();
       const settings = JSON.parse(localStorage.getItem('ACHLCaculation:multihvac_settings')||'{}');
-      return JSON.stringify({ version:'2606.22.01', exportedAt:new Date().toISOString(), projects, settings }, null, 2);
+      return JSON.stringify({ version:'1.0.0', exportedAt:new Date().toISOString(), projects, settings }, null, 2);
     },
     async importAllJSON(jsonText){
       const data = JSON.parse(jsonText);
