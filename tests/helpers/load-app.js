@@ -25,12 +25,12 @@ async function loadApp(){
   let html = fs.readFileSync(htmlPath, 'utf8');
 
   // Ráp 3 file JS lại thành 1 khối <script> duy nhất, thay cho 3 thẻ <script src=...>
-  const jsFiles = ['app-data.js', 'app-calc.js', 'app-ui.js'];
+  const jsFiles = ['climate-vn.js', 'app-data.js', 'app-calc.js', 'app-ui.js'];
   const combinedJs = jsFiles
     .map(f => fs.readFileSync(path.join(projectRoot, 'src', f), 'utf8'))
     .join('\n');
 
-  const scriptTagsPattern = /<script src="\.\/src\/app-data\.js"><\/script>\s*<script src="\.\/src\/app-calc\.js"><\/script>\s*<script src="\.\/src\/app-ui\.js"><\/script>/;
+  const scriptTagsPattern = /<script src="\.\/src\/climate-vn\.js"><\/script>\s*<script src="\.\/src\/app-data\.js"><\/script>\s*<script src="\.\/src\/app-calc\.js"><\/script>\s*<script src="\.\/src\/app-ui\.js"><\/script>/;
   if(!scriptTagsPattern.test(html)){
     throw new Error('load-app.js: không tìm thấy 3 thẻ <script src> cho app-data/app-calc/app-ui trong index.html — cấu trúc file có thể đã đổi, cần cập nhật lại test helper này.');
   }

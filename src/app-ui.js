@@ -738,7 +738,6 @@
       const hlRooms = (App.state.hlRooms||[]).filter(r=>r._af?.L_supply>0);
       if(!hlRooms.length){ App.ui.toast('warn',App.ui.t('Chưa có dữ liệu từ Tab Phụ Tải Nhiệt. Tính toán Tab đó trước.')); return; }
       const cl = App.state.hlClimate || {};
-      const prov = App.data.climateSample.find(c=>c.province===App.state.inputs.climateProvince);
       const newBranches = hlRooms.map((r,idx)=>({
         // FIX: nhánh import trước đây không có .id — mọi thao tác dựa vào id thật (đặt
         // nhánh con dưới nó qua nút "+", tra critical path theo id, tham chiếu parentId từ
@@ -760,8 +759,8 @@
         materialId: r.equipType==='PAU'||r.equipType==='AHU' ? 'galv' : 'galv',
         insulationId: 'glasswool',
         lengthM: 15,
-        ambientTC: prov ? prov.tv : (cl.tOut||35),
-        ambientRH:  prov ? prov.rh  : (cl.rhOut||80),
+        ambientTC: cl.tOut||35,   // điều kiện ngoài trời thiết kế (tab Phụ tải nhiệt)
+        ambientRH: cl.rhOut||80,
         thicknessMm: 25,
         filterStageId: r.equipType==='VENT' ? '' : 'hepa_h13',
         _fromHL: true
@@ -1561,7 +1560,14 @@
               <option value="">${App.ui.t('Chọn tỉnh/thành')}</option>
               ${(App.data.climateSample||[]).map(c=>`<option value="${c.province}" ${cl.provinceId===c.province?'selected':''}>${c.province}</option>`).join('')}
             </select>
-            ${cl.provinceId?`<p style="font-size:13px;color:var(--c-warn);margin-top:3px">${App.ui.t('Số liệu khí hậu theo QCVN 02:2022/BXD.')}</p>`:''}
+          </div>
+          <div style="margin-bottom:12px">
+            <label>${App.ui.t('Cấp điều hoà (TCVN 5687:2010)')}</label>
+            <select data-cf="level" style="width:100%">
+              ${(window.CLIMATE_VN?CLIMATE_VN.LEVELS:[]).map(L=>`<option value="${L.id}" ${(cl.level||'II')===L.id?'selected':''}>${App.ui.t(L.label)} — ${App.ui.t(L.use)}</option>`).join('')}
+            </select>
+            ${(()=>{ const d=cl.provinceId&&window.CLIMATE_VN?CLIMATE_VN.design(cl.provinceId,cl.level||'II'):null;
+              return d?`<p style="font-size:13px;color:var(--t3,#94a3b8);margin-top:3px">${App.ui.t('Thông số ngoài trời theo TCVN 5687:2010 Phụ lục B, địa phương {ref}: t = {t} °C, φ = {rh} %, tư = {twb} °C.',{ref:d.ref,t:d.t,rh:d.rh,twb:d.twb})}</p>`:''; })()}
           </div>
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div><label>${App.ui.t('T ngoài (°C)')}</label>${this.cfInp('tOut',cl.tOut,'35')}</div>
@@ -3543,17 +3549,21 @@
       root.querySelectorAll('[data-cf]').forEach(el=>{
         if(el.getAttribute('data-cf')==='provinceId'){
           el.addEventListener('change',()=>{
-            const c=(App.data.climateSample||[]).find(x=>x.province===el.value);
-            if(c){
-              App.state.hlClimate.provinceId=el.value;
-              App.state.hlClimate.tOut=c.tv;
-              App.state.hlClimate.rhOut=c.rh;
-              const tEl=root.querySelector('[data-cf="tOut"]');
-              const rEl=root.querySelector('[data-cf="rhOut"]');
-              if(tEl) tEl.value=c.tv;
-              if(rEl) rEl.value=c.rh;
+            const cl=this.CL();
+            const d=window.CLIMATE_VN?CLIMATE_VN.design(el.value,cl.level||'II'):null;
+            if(d){
+              cl.provinceId=el.value; cl.tOut=d.t; cl.rhOut=d.rh;
               App.admin.autoSave(); App.ui.heatload.render();
-            } else { App.state.hlClimate.provinceId=''; App.admin.autoSave(); }
+            } else { cl.provinceId=''; App.admin.autoSave(); App.ui.heatload.render(); }
+          });
+          return;
+        }
+        if(el.getAttribute('data-cf')==='level'){
+          el.addEventListener('change',()=>{
+            const cl=this.CL(); cl.level=el.value;
+            const d=cl.provinceId&&window.CLIMATE_VN?CLIMATE_VN.design(cl.provinceId,cl.level):null;
+            if(d){ cl.tOut=d.t; cl.rhOut=d.rh; }
+            App.admin.autoSave(); App.ui.heatload.render();
           });
           return;
         }
@@ -5239,7 +5249,7 @@
           <tr><td style="width:50%;padding:2px 0;color:#111;"><b>${App.ui.t('Khách hàng:')}</b> ${repClient}</td><td style="color:#111;"><b>${App.ui.t('Dự án:')}</b> ${I.projectName||'—'}</td></tr>
           <tr><td style="color:#111;"><b>${App.ui.t('Địa chỉ:')}</b> ${I.address||'—'}</td><td style="color:#111;"><b>${App.ui.t('Kỹ sư thiết kế:')}</b> ${repEngineer}</td></tr>
           <tr><td style="color:#111;"><b>${App.ui.t('Ngày:')}</b> ${repDate}</td><td style="color:#111;"><b>${App.ui.t('Mã dự án:')}</b> ${repCode}</td></tr>
-          ${cl.tOut?`<tr><td style="color:#111;"><b>${App.ui.t('Điều kiện thiết kế:')}</b> ${App.ui.t('Ngoài')} ${cl.tOut}°C/${cl.rhOut}%RH</td><td style="color:#111;">${App.ui.t('Trong')} ${cl.tIn}°C/${cl.rhIn}%RH · ${App.ui.t('Cao độ')} ${cl.elevationM||0}m</td></tr>`:''}
+          ${cl.tOut?`<tr><td style="color:#111;"><b>${App.ui.t('Điều kiện thiết kế:')}</b> ${App.ui.t('Ngoài')} ${cl.tOut}°C/${cl.rhOut}%RH${cl.provinceId?` (${cl.provinceId}, ${App.ui.t('cấp')} ${cl.level||'II'} TCVN 5687:2010)`:''}</td><td style="color:#111;">${App.ui.t('Trong')} ${cl.tIn}°C/${cl.rhIn}%RH · ${App.ui.t('Cao độ')} ${cl.elevationM||0}m</td></tr>`:''}
         </table>
         <!-- Mức độ tin cậy thông số đầu vào — gộp từ các cảnh báo "dùng giá trị mặc định/
              tham khảo" đã có sẵn trong hệ thống (không cần thêm cơ chế theo dõi mới), theo

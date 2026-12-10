@@ -7,7 +7,7 @@
 // QUAN TRỌNG khi cập nhật app: đổi số ở CACHE_VERSION bên dưới mỗi khi bạn sửa code
 // và muốn người dùng nhận bản mới. Nếu không đổi, trình duyệt sẽ tiếp tục dùng bản
 // cache cũ vô thời hạn (vì đây chính là mục đích của cache — chạy offline được).
-const CACHE_VERSION = 'v21';
+const CACHE_VERSION = 'v22';
 const CACHE_PREFIX = 'ACHLCaculation-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'multihvac-';
@@ -34,6 +34,7 @@ const APP_SHELL = [
   './vendor/fonts/JetBrainsMono-latin.woff2',
   './vendor/fonts/JetBrainsMono-latin-ext.woff2',
   './vendor/fonts/JetBrainsMono-vietnamese.woff2',
+  './src/climate-vn.js',
   './src/app-data.js',
   './src/app-calc.js',
   './src/app-ui.js',
